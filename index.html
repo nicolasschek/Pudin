@@ -6,11 +6,18 @@
 body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:center}
 #version{color:#555;font-size:14px;padding-top:10px}
 #escena{width:300px;margin:3vh auto 0;position:relative;background:#fff8ee;
- border-radius:36px;padding:14px 0 4px;box-shadow:0 16px 34px rgba(0,0,0,.45)}
-#chopper{width:250px;display:block;margin:0 auto;
+ border-radius:36px;padding:14px 0 4px;box-shadow:0 16px 34px rgba(0,0,0,.45);
  -webkit-animation:saltar 2.6s ease-in-out infinite;animation:saltar 2.6s ease-in-out infinite}
-@-webkit-keyframes saltar{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-10px)}}
-@keyframes saltar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@-webkit-keyframes saltar{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-8px)}}
+@keyframes saltar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#chopper{width:250px;display:block;margin:0 auto}
+.ojo{position:absolute;top:47.5%;width:30px;height:38px;background:#fff;
+ border:2px solid #d9b48c;border-radius:50%;overflow:hidden;margin-left:-15px}
+#ojoIzq{left:44.5%}#ojoDer{left:60.5%}
+.pupila{position:absolute;top:10px;left:8px;width:14px;height:18px;background:#2b1a12;border-radius:50%;
+ transition:left .3s,top .3s}
+.brillo{position:absolute;top:12px;left:11px;width:5px;height:5px;background:#fff;border-radius:50%}
+.parpado{position:absolute;top:0;left:0;right:0;height:0;background:#f3c48f;transition:height .12s}
 #boca{position:absolute;left:53%;top:52.5%;width:30px;height:8px;margin-left:-15px;
  background:#e8b478;border-radius:50%;transition:height .08s}
 #boca.abierta{height:30px;background:#8a3b2e;border-radius:6px 6px 30px 30px;
@@ -21,9 +28,11 @@ button{font-size:24px;padding:18px 34px;border-radius:40px;border:0;margin:6px;b
 button.apagado{background:#a33}
 .chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 </style></head><body>
-<div id="version">v14</div>
+<div id="version">v15</div>
 <div id="escena">
  <img id="chopper" src="chopper.jpg" alt="Pudin">
+ <div class="ojo" id="ojoIzq"><div class="pupila"></div><div class="brillo"></div><div class="parpado"></div></div>
+ <div class="ojo" id="ojoDer"><div class="pupila"></div><div class="brillo"></div><div class="parpado"></div></div>
  <div id="boca"></div>
 </div>
 <div id="estado">Estoy apagado</div>
@@ -50,6 +59,14 @@ function cambiarVoz(){
  localStorage.setItem('pudin_voz',indiceVoz);botonVoz.innerHTML='Voz: '+VOZ;
  ocupado=true;if(rec)try{rec.stop();}catch(e){}
  hablar('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
+setInterval(function(){
+ var p=document.getElementsByClassName('parpado');
+ for(var i=0;i<p.length;i++)p[i].style.height='38px';
+ setTimeout(function(){for(var i=0;i<p.length;i++)p[i].style.height='0';},150);},3800);
+setInterval(function(){
+ var x=3+Math.floor(Math.random()*11),y=5+Math.floor(Math.random()*11);
+ var pup=document.getElementsByClassName('pupila');
+ for(var i=0;i<pup.length;i++){pup[i].style.left=x+'px';pup[i].style.top=y+'px';}},2600);
 function fin(){ocupado=false;boca.className='';
  if(activo){estado.innerHTML='Escuchando...';escuchar();}
  else estado.innerHTML='Estoy apagado';}
