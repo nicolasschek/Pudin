@@ -6,7 +6,7 @@
 body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}
 #ojos{font-size:110px;margin-top:15vh;letter-spacing:30px}
 #estado{font-size:22px;color:#9f9;margin:20px}
-#texto{font-size:20px;padding:0 24px;line-height:1.4}
+#texto{font-size:20px;padding:0 24px;line-height:1.4;word-wrap:break-word}
 button{font-size:22px;padding:16px 28px;border-radius:30px;border:0;margin:6px}
 #chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 </style></head><body>
@@ -27,6 +27,18 @@ function hablarLocal(t){
  var voces=speechSynthesis.getVoices();
  for(var i=0;i<voces.length;i++){if(voces[i].lang.indexOf('es')==0){u.voice=voces[i];break;}}
  u.onend=fin;speechSynthesis.speak(u);}
+function pcmAWav(b64){
+ var bin=atob(b64),n=bin.length,pcm=new Uint8Array(n);
+ for(var i=0;i<n;i++)pcm[i]=bin.charCodeAt(i);
+ var buffer=new ArrayBuffer(44+n),v=new DataView(buffer);
+ function txt(off,s){for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i));}
+ txt(0,'RIFF');v.setUint32(4,36+n,true);txt(8,'WAVE');txt(12,'fmt ');
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,24000,true);v.setUint32(28,48000,true);
+ v.setUint16(32,2,true);v.setUint16(34,16,true);
+ txt(36,'data');v.setUint32(40,n,true);
+ new Uint8Array(buffer,44).set(pcm);
+ return URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));}
 function hablar(t){
  estado.innerHTML='Preparando voz...';
  var xhr=new XMLHttpRequest();
@@ -36,16 +48,17 @@ function hablar(t){
  xhr.onreadystatechange=function(){if(xhr.readyState==4){
    try{
      var r=JSON.parse(xhr.responseText);
-     var audio=r.candidates[0].content.parts[0].inlineData.data;
-     var a=new Audio('data:audio/wav;base64,'+audio);
+     var parte=r.candidates[0].content.parts[0].inlineData;
+     var url=(parte.mimeType.indexOf('wav')>=0)?('data:audio/wav;base64,'+parte.data):pcmAWav(parte.data);
+     var a=new Audio(url);
      estado.innerHTML='Hablando';
      var boca=setInterval(function(){ojos.innerHTML=(ojos.innerHTML=='^ ^')?'^ o':'^ ^';},220);
      a.onended=function(){clearInterval(boca);fin();};
-     a.onerror=function(){clearInterval(boca);hablarLocal(t);};
+     a.onerror=function(){clearInterval(boca);texto.innerHTML+=' [No pude reproducir el audio: '+parte.mimeType+']';hablarLocal(t);};
      a.play();
-   }catch(e){hablarLocal(t);}
+   }catch(e){texto.innerHTML+=' [Voz IA fallo: '+xhr.responseText.substring(0,300)+']';hablarLocal(t);}
  }};
- xhr.onerror=function(){hablarLocal(t);};
+ xhr.onerror=function(){texto.innerHTML+=' [Voz IA: error de conexion]';hablarLocal(t);};
  var datos={contents:[{parts:[{text:t}]}],
   generationConfig:{responseModalities:['AUDIO'],
    speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOZ}}}}};
