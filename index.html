@@ -289,4 +289,87 @@ function comandoLocal(t){
    try{var res=Function('return ('+expr+')')();
     decir('Eso da '+res+'.');return true;}catch(e){}}}
  return false;}
-function
+ function necesitaBusqueda(t){
+ t=t.toLowerCase();
+ var claves=['clima','tiempo','lluvia','temperatura','noticia','hoy','manana','mañana','ayer',
+  'dolar','dólar','precio','partido','resultado','futbol','fútbol','juega','jugó','jugo',
+  'river','boca','racing','independiente','san lorenzo','seleccion','selección','gol',
+  'quien gano','quién ganó','busca','buscá','internet','actual','pronostico','pronóstico'];
+ for(var i=0;i<claves.length;i++)if(t.indexOf(claves[i])>=0)return true;
+ return false;}
+function preguntar(pregunta){
+ if(comandoLocal(pregunta))return;
+ preguntarCon(pregunta,necesitaBusqueda(pregunta),true);}
+function preguntarCon(pregunta,buscar,puedeReintentar){
+ ocupado=true;detenerMicrofono();
+ estado.innerHTML=buscar?'Buscando...':'Pensando...';
+ if(puedeReintentar)historia.push({role:'user',parts:[{text:pregunta}]});
+ var modelo=buscar?'gemini-3.5-flash':'gemini-3.5-flash-lite';
+ var xhr=new XMLHttpRequest();
+ xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/'+modelo+':generateContent',true);
+ xhr.setRequestHeader('Content-Type','application/json');
+ xhr.setRequestHeader('x-goog-api-key',clave);
+ xhr.onreadystatechange=function(){if(xhr.readyState==4){
+   if(xhr.status==429&&buscar&&puedeReintentar){preguntarCon(pregunta,false,false);return;}
+   try{var r=JSON.parse(xhr.responseText);
+   var resp='',partes=r.candidates[0].content.parts;
+   for(var i=0;i<partes.length;i++)if(partes[i].text)resp+=partes[i].text;
+   historia.push({role:'model',parts:[{text:resp}]});guardar();
+   texto.innerHTML=resp;reaccionar(resp);hablar(resp);}
+   catch(e){
+     if(xhr.status==429){texto.innerHTML='Me quede sin cuota gratis por un rato. Probame de nuevo en unos minutos.';hablarLocal(texto.innerHTML);}
+     else{texto.innerHTML='Error '+xhr.status+': '+xhr.responseText.substring(0,200);fin();}}
+ }};
+ var ahora=new Date();
+ var hoy=ahora.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ var hora=ahora.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+ var datosPerfil='';
+ if(perfil.nombre)datosPerfil+=' El usuario se llama '+perfil.nombre+'.';
+ if(perfil.equipo)datosPerfil+=' Su equipo de futbol es '+perfil.equipo+'.';
+ if(perfil.comida)datosPerfil+=' Su comida favorita es '+perfil.comida+'.';
+ var datos={
+  systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio simpatico, tierno y un poco gracioso, con cara de Chopper. Hablas en espanol rioplatense, en maximo 3 frases cortas, sin markdown ni emojis. Recordas la conversacion anterior.'+datosPerfil+' Hoy es '+hoy+' y son las '+hora+' en Martinez, Buenos Aires, Argentina, donde vive el usuario. Cuando busques en Internet, verifica la fecha de la informacion y que sea de hoy o de la fecha que te piden, no de otro dia. Para clima, da temperatura actual, maxima, minima y si llueve, para Martinez. Para futbol, da el resultado exacto, los equipos y si el partido ya termino o a que hora juega. Si la busqueda no te da un dato seguro, decilo claramente en vez de inventar. Nunca leas enlaces en voz alta.'}]},
+  contents:historia};
+ if(buscar)datos.tools=[{google_search:{}}];
+ xhr.send(JSON.stringify(datos));}
+function detenerMicrofono(){
+ if(temporizador){clearTimeout(temporizador);temporizador=null;}
+ escuchando=false;
+ if(rec){var r=rec;rec=null;r.onresult=null;r.onerror=null;r.onend=null;
+   try{r.stop();}catch(e){}}}
+function programarEscucha(espera){
+ if(!micSiempre||temporizador||escuchando)return;
+ temporizador=setTimeout(function(){temporizador=null;escuchar();},espera);}
+function escuchar(){
+ if(!activo||ocupado||escuchando)return;
+ var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ rec=new Rec();rec.lang='es-AR';rec.continuous=false;
+ escuchando=true;estado.innerHTML='Escuchando...';
+ rec.onresult=function(e){
+   escuchando=false;
+   var t=e.results[0][0].transcript;
+   texto.innerHTML='Vos: '+t;preguntar(t);};
+ rec.onerror=function(e){
+   escuchando=false;
+   if(activo&&!ocupado){
+     if(micSiempre)programarEscucha(1800);
+     else estado.innerHTML='Tocame para hablar';}};
+ rec.onend=function(){
+   escuchando=false;
+   if(activo&&!ocupado){
+     if(micSiempre)programarEscucha(1800);
+     else if(estado.innerHTML=='Escuchando...')estado.innerHTML='Tocame para hablar';}};
+ try{rec.start();}
+ catch(e){escuchando=false;programarEscucha(1800);}}
+function alternar(){
+ activo=!activo;
+ if(activo){boton.innerHTML='ON';boton.className='';
+   texto.innerHTML=micSiempre?'Hola, soy Pudin. Te escucho.':'Hola, soy Pudin. Tocame para hablar.';
+   estado.innerHTML=micSiempre?'Escuchando...':'Tocame para hablar';
+   if(navigator.wakeLock)navigator.wakeLock.request('screen').then(
+     function(b){bloqueoPantalla=b;},function(){});
+   if(micSiempre)escuchar();}
+ else{boton.innerHTML='OFF';boton.className='apagado';
+   detenerMicrofono();speechSynthesis.cancel();
+   if(bloqueoPantalla){bloqueoPantalla.release();bloqueoPantalla=null;}}}
+</script></body></html>
