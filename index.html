@@ -6,7 +6,7 @@
 body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:center}
 body.noche{background:#0d0a14}
 #version{color:#555;font-size:14px;padding-top:10px}
-#escena{width:320px;margin:1vh auto 0;cursor:pointer;
+#escena{width:330px;margin:1vh auto 0;cursor:pointer;
  -webkit-animation:saltar 2.6s ease-in-out infinite;animation:saltar 2.6s ease-in-out infinite}
 body.noche #escena{-webkit-animation-duration:5s;animation-duration:5s}
 #escena.contento{-webkit-animation-duration:.7s;animation-duration:.7s}
@@ -15,92 +15,86 @@ body.noche #escena{-webkit-animation-duration:5s;animation-duration:5s}
 .pupila{transition:-webkit-transform .3s;transition:transform .3s}
 #estado{font-size:22px;color:#9f9;margin:10px}
 #texto{font-size:20px;padding:0 24px;line-height:1.4;word-wrap:break-word;min-height:56px}
-button{font-size:24px;padding:18px 34px;border-radius:40px;border:0;margin:6px;background:#3a3;color:#fff}
+button{font-size:22px;padding:16px 30px;border-radius:40px;border:0;margin:6px;background:#3a3;color:#fff}
 button.apagado{background:#a33}
 .chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 .rapido{font-size:16px;padding:10px 16px;background:#2a4a6a;color:#fff}
 </style></head><body>
-<div id="version">v26</div>
-<div id="escena" onclick="tocarPudin(event)">
-<svg viewBox="0 0 360 410" width="320">
+<div id="version">v27</div>
+<div id="escena">
+<svg viewBox="0 0 360 410" width="330">
  <g id="paraguas" style="display:none">
-  <path d="M40 120 Q180 10 320 120 Q270 95 225 120 Q180 95 135 120 Q90 95 40 120 Z"
-   fill="#e85d75" stroke="#a33a4d" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M180 58 L180 30" stroke="#7a4a21" stroke-width="6" stroke-linecap="round"/>
+  <path d="M30 110 Q180 0 330 110 Q275 85 228 110 Q180 85 132 110 Q85 85 30 110 Z"
+   fill="#4a90a4" stroke="#2f6272" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M180 50 L180 22" stroke="#7a4a21" stroke-width="6" stroke-linecap="round"/>
  </g>
- <g stroke="#7a4a21" stroke-width="15" stroke-linecap="round" fill="none">
-  <path d="M88 190 Q38 162 32 96"/><path d="M56 148 Q26 142 14 114"/><path d="M44 118 Q22 100 24 72"/>
-  <path d="M272 190 Q322 162 328 96"/><path d="M304 148 Q334 142 346 114"/><path d="M316 118 Q338 100 336 72"/>
+ <g stroke="#5a3a1a" stroke-width="25" stroke-linecap="round" fill="none">
+  <path d="M98 196 Q70 190 58 160 L46 104"/>
+  <path d="M66 168 L62 96"/><path d="M84 172 L88 92"/><path d="M98 180 L112 104"/>
+  <path d="M262 196 Q290 190 302 160 L314 104"/>
+  <path d="M294 168 L298 96"/><path d="M276 172 L272 92"/><path d="M262 180 L248 104"/>
  </g>
- <g stroke="#d9a55c" stroke-width="10" stroke-linecap="round" fill="none">
-  <path d="M88 190 Q38 162 32 96"/><path d="M56 148 Q26 142 14 114"/><path d="M44 118 Q22 100 24 72"/>
-  <path d="M272 190 Q322 162 328 96"/><path d="M304 148 Q334 142 346 114"/><path d="M316 118 Q338 100 336 72"/>
+ <g stroke="#b5762f" stroke-width="17" stroke-linecap="round" fill="none">
+  <path d="M98 196 Q70 190 58 160 L46 104"/>
+  <path d="M66 168 L62 96"/><path d="M84 172 L88 92"/><path d="M98 180 L112 104"/>
+  <path d="M262 196 Q290 190 302 160 L314 104"/>
+  <path d="M294 168 L298 96"/><path d="M276 172 L272 92"/><path d="M262 180 L248 104"/>
  </g>
+ <ellipse cx="92" cy="212" rx="17" ry="13" fill="#e0aa6e" stroke="#5a3a1a" stroke-width="4"/>
+ <ellipse cx="268" cy="212" rx="17" ry="13" fill="#e0aa6e" stroke="#5a3a1a" stroke-width="4"/>
  <g id="gorro" onclick="tocarZona(event,'gorro')">
- <path d="M62 216 Q56 58 180 50 Q304 58 298 216 Z"
-  fill="#9fd3e8" stroke="#4a7a94" stroke-width="5" stroke-linejoin="round"/>
- <circle cx="102" cy="102" r="11" fill="#fff"/><circle cx="146" cy="78" r="11" fill="#fff"/>
- <circle cx="214" cy="78" r="11" fill="#fff"/><circle cx="258" cy="102" r="11" fill="#fff"/>
- <circle cx="80" cy="148" r="10" fill="#fff"/><circle cx="280" cy="148" r="10" fill="#fff"/>
- <path d="M116 208 Q116 92 180 88 Q244 92 244 208 Z" fill="#fff" stroke="#d98aae" stroke-width="4"/>
- <path d="M132 208 Q132 106 180 102 Q228 106 228 208 Z" fill="#f49ac1"/>
- <path d="M148 126 L212 182 M212 126 L148 182" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
- <path d="M56 202 Q180 172 304 202 Q310 234 268 242 Q180 222 92 242 Q50 234 56 202 Z"
-  fill="#f49ac1" stroke="#c96a92" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M92 214 Q86 74 180 68 Q274 74 268 214 Z"
+  fill="#c93a4a" stroke="#5a1a22" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M118 96 Q140 84 162 84" stroke="#5a1a22" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M146 118 L180 148 L214 118 L228 134 L196 164 L228 194 L214 210 L180 180 L146 210 L132 194 L164 164 L132 134 Z"
+  fill="#fff" stroke="#5a1a22" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M66 202 Q180 176 294 202 Q306 262 272 306 Q258 322 244 306 Q252 252 226 236 Q180 222 134 236 Q108 252 116 306 Q102 322 88 306 Q54 262 66 202 Z"
+  fill="#c93a4a" stroke="#5a1a22" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M84 216 Q180 192 276 216" stroke="#5a1a22" stroke-width="4" fill="none"/>
  </g>
- <path d="M76 230 L90 300 L110 240 Z" fill="#9fd3e8" stroke="#4a7a94" stroke-width="4" stroke-linejoin="round"/>
- <path d="M284 230 L270 300 L250 240 Z" fill="#9fd3e8" stroke="#4a7a94" stroke-width="4" stroke-linejoin="round"/>
- <path d="M96 258 Q52 246 44 276 Q66 300 102 284 Z" fill="#e8c39a" stroke="#a97a4a" stroke-width="4"/>
- <path d="M264 258 Q308 246 316 276 Q294 300 258 284 Z" fill="#e8c39a" stroke="#a97a4a" stroke-width="4"/>
- <ellipse cx="180" cy="268" rx="80" ry="64" fill="#e8c39a" stroke="#a97a4a" stroke-width="4"/>
- <ellipse cx="180" cy="292" rx="50" ry="36" fill="#fbe8c8"/>
- <ellipse class="mejilla" cx="118" cy="292" rx="16" ry="10" fill="#ffb3a0" opacity=".85"/>
- <ellipse class="mejilla" cx="242" cy="292" rx="16" ry="10" fill="#ffb3a0" opacity=".85"/>
+ <ellipse cx="180" cy="282" rx="76" ry="60" fill="#e0aa6e" stroke="#5a3a1a" stroke-width="4"/>
+ <ellipse class="mejilla" cx="122" cy="302" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
+ <ellipse class="mejilla" cx="238" cy="302" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
+ <path d="M120 256 L142 262" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/>
+ <path d="M240 256 L218 262" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/>
  <g>
-  <ellipse cx="140" cy="266" rx="20" ry="25" fill="#fff" stroke="#7a4a21" stroke-width="3"/>
-  <g class="pupila"><ellipse cx="140" cy="268" rx="12" ry="15" fill="#4a2a12"/><circle cx="135" cy="260" r="4.5" fill="#fff"/></g>
-  <rect class="parpado" x="118" y="240" width="44" height="0" fill="#e8c39a"/>
-  <path d="M122 248 Q140 238 158 248" stroke="#7a4a21" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="138" cy="284" r="20" fill="#fff" stroke="#5a3a1a" stroke-width="4"/>
+  <g class="pupila"><circle cx="138" cy="285" r="10" fill="#222"/><circle cx="134" cy="281" r="3" fill="#fff"/></g>
+  <rect class="parpado" x="116" y="262" width="44" height="0" fill="#e0aa6e"/>
  </g>
  <g>
-  <ellipse cx="220" cy="266" rx="20" ry="25" fill="#fff" stroke="#7a4a21" stroke-width="3"/>
-  <g class="pupila"><ellipse cx="220" cy="268" rx="12" ry="15" fill="#4a2a12"/><circle cx="215" cy="260" r="4.5" fill="#fff"/></g>
-  <rect class="parpado" x="198" y="240" width="44" height="0" fill="#e8c39a"/>
-  <path d="M202 248 Q220 238 238 248" stroke="#7a4a21" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="222" cy="284" r="20" fill="#fff" stroke="#5a3a1a" stroke-width="4"/>
+  <g class="pupila"><circle cx="222" cy="285" r="10" fill="#222"/><circle cx="218" cy="281" r="3" fill="#fff"/></g>
+  <rect class="parpado" x="200" y="262" width="44" height="0" fill="#e0aa6e"/>
  </g>
- <ellipse cx="180" cy="288" rx="12" ry="9" fill="#4a90a4" stroke="#2f6272" stroke-width="3"/>
- <path d="M180 297 L180 303" stroke="#a97a4a" stroke-width="3" stroke-linecap="round"/>
- <ellipse id="boca" cx="180" cy="312" rx="12" ry="3" fill="#8a3b2e"/>
+ <path d="M168 292 Q180 286 192 292 Q188 304 180 305 Q172 304 168 292 Z"
+  fill="#3a5a9c" stroke="#22365e" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M158 308 Q170 318 180 310 Q190 318 202 308" stroke="#5a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <ellipse id="boca" cx="180" cy="318" rx="10" ry="7" fill="#e85d75" stroke="#a33a4d" stroke-width="3"/>
  <g id="bufanda" style="display:none">
-  <path d="M116 324 Q180 344 244 324 L244 346 Q180 366 116 346 Z"
-   fill="#e85d75" stroke="#a33a4d" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M222 342 L238 342 L234 386 L218 386 Z" fill="#e85d75" stroke="#a33a4d" stroke-width="4"/>
+  <path d="M118 336 Q180 354 242 336 L242 356 Q180 374 118 356 Z"
+   fill="#4a90a4" stroke="#2f6272" stroke-width="4" stroke-linejoin="round"/>
  </g>
  <g id="panza" onclick="tocarZona(event,'panza')">
- <path d="M140 332 L220 332 L228 368 L132 368 Z" fill="#fff" stroke="#a97a4a" stroke-width="4" stroke-linejoin="round"/>
- <path d="M158 332 L167 332 L165 368 L154 368 Z" fill="#f7d154"/>
- <path d="M193 332 L202 332 L206 368 L195 368 Z" fill="#f7d154"/>
- <path d="M140 332 L152 332 L148 368 L134 368 Z" fill="#7fc4c4"/>
- <path d="M208 332 L220 332 L226 368 L212 368 Z" fill="#7fc4c4"/>
- <path d="M132 368 L228 368 L224 394 L188 394 L180 378 L172 394 L136 394 Z"
+ <path d="M146 344 L214 344 L220 376 L140 376 Z" fill="#fff" stroke="#5a3a1a" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M146 344 L158 344 L156 376 L142 376 Z" fill="#7fc4c4"/>
+ <path d="M202 344 L214 344 L218 376 L204 376 Z" fill="#7fc4c4"/>
+ <path d="M140 376 L220 376 L216 398 L188 398 L180 386 L172 398 L144 398 Z"
   fill="#f2a541" stroke="#b96f1e" stroke-width="4" stroke-linejoin="round"/>
  </g>
- <ellipse cx="122" cy="354" rx="15" ry="26" fill="#e8c39a" stroke="#a97a4a" stroke-width="4" transform="rotate(16 122 354)"/>
- <ellipse cx="238" cy="354" rx="15" ry="26" fill="#e8c39a" stroke="#a97a4a" stroke-width="4" transform="rotate(-16 238 354)"/>
- <ellipse cx="154" cy="402" rx="19" ry="9" fill="#b98a5a"/>
- <ellipse cx="206" cy="402" rx="19" ry="9" fill="#b98a5a"/>
+ <ellipse cx="128" cy="364" rx="13" ry="22" fill="#e0aa6e" stroke="#5a3a1a" stroke-width="4" transform="rotate(16 128 364)"/>
+ <ellipse cx="232" cy="364" rx="13" ry="22" fill="#e0aa6e" stroke="#5a3a1a" stroke-width="4" transform="rotate(-16 232 364)"/>
 </svg>
 </div>
-<div id="estado">Estoy apagado</div>
+<div id="estado">No escuchando</div>
 <div id="texto"></div>
-<button id="boton" class="apagado" onclick="alternar()">OFF</button><br>
+<button id="boton" class="apagado" onclick="alternar()">No escuchando</button><br>
 <button class="rapido" onclick="rapido('clima')">Clima</button>
 <button class="rapido" onclick="rapido('noticias')">Noticias</button>
 <button class="rapido" onclick="rapido('chiste')">Chiste</button>
 <button class="rapido" onclick="rapido('resumen')">Resumen</button><br>
 <button class="chico" id="botonVoz" onclick="cambiarVoz()">Voz: Leda</button>
-<button class="chico" id="botonTono" onclick="cambiarTono()">Tono: Agudo</button>
-<button class="chico" id="botonMic" onclick="cambiarMic()">Micrófono: Al tocar</button><br>
+<button class="chico" id="botonTono" onclick="cambiarTono()">Tono: Muy agudo</button><br>
 <button class="chico" onclick="localStorage.removeItem('pudin_historia');texto.innerHTML='Memoria borrada';">Borrar memoria</button>
 <button class="chico" onclick="localStorage.removeItem('gemini_key2');location.reload();">Cambiar clave</button>
 <script>
@@ -109,17 +103,15 @@ if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(
 var estado=document.getElementById('estado'),texto=document.getElementById('texto'),
  boton=document.getElementById('boton'),boca=document.getElementById('boca'),
  botonVoz=document.getElementById('botonVoz'),botonTono=document.getElementById('botonTono'),
- botonMic=document.getElementById('botonMic'),escena=document.getElementById('escena');
+ escena=document.getElementById('escena');
 var voces=['Leda','Achernar','Laomedeia','Zephyr','Aoede','Autonoe','Callirrhoe','Despina','Erinome','Sulafat','Vindemiatrix','Sadachbia'];
 var indiceVoz=parseInt(localStorage.getItem('pudin_voz')||'0',10);
 if(isNaN(indiceVoz)||indiceVoz<0||indiceVoz>=voces.length)indiceVoz=0;
 var VOZ=voces[indiceVoz];botonVoz.innerHTML='Voz: '+VOZ;
-var tonos=[1,1.2,1.4],nombresTono=['Normal','Agudo','Muy agudo'];
-var indiceTono=parseInt(localStorage.getItem('pudin_tono')||'1',10);
+var tonos=[1.2,1.4,1.6],nombresTono=['Agudo','Muy agudo','Anime'];
+var indiceTono=parseInt(localStorage.getItem('pudin_tono2')||'1',10);
 if(isNaN(indiceTono)||indiceTono<0||indiceTono>2)indiceTono=1;
 botonTono.innerHTML='Tono: '+nombresTono[indiceTono];
-var micSiempre=localStorage.getItem('pudin_mic')=='siempre';
-botonMic.innerHTML='Micrófono: '+(micSiempre?'Siempre':'Al tocar');
 var activo=false,ocupado=false,rec=null,historia=[],perfil={},bloqueoPantalla=null;
 var escuchando=false,temporizador=null;
 try{historia=JSON.parse(localStorage.getItem('pudin_historia')||'[]');}catch(e){historia=[];}
@@ -138,8 +130,8 @@ function expresion(tipo){
  escena.className=tipo=='contento'?'contento':'';
  var m=document.getElementsByClassName('mejilla');
  for(var i=0;i<m.length;i++){
-   m[i].setAttribute('rx',tipo=='avergonzado'?'24':'16');
-   m[i].setAttribute('opacity',tipo=='avergonzado'?'1':'.85');}
+   m[i].setAttribute('rx',tipo=='avergonzado'?'23':'15');
+   m[i].setAttribute('opacity',tipo=='avergonzado'?'1':'.8');}
  if(tipo=='sorprendido')boca.setAttribute('ry','13');
  setTimeout(function(){escena.className='';},4000);}
 function ropaSegun(t){
@@ -155,10 +147,6 @@ function reaccionar(t){
  else if(s.indexOf('increíble')>=0||s.indexOf('increible')>=0||s.indexOf('wow')>=0)expresion('sorprendido');
  ropaSegun(t);}
 function decir(t){texto.innerHTML=t;ocupado=true;detenerMicrofono();reaccionar(t);hablar(t);}
-function tocarPudin(e){
- if(!activo){texto.innerHTML='Estoy apagado, tocá ON para despertarme.';return;}
- if(ocupado||escuchando)return;
- escuchar();}
 function tocarZona(e,zona){
  e.stopPropagation();
  if(!activo||ocupado)return;
@@ -173,37 +161,28 @@ function rapido(tipo){
  if(tipo=='noticias')preguntar('Contame las noticias mas importantes de hoy en Argentina, en tres frases.');
  if(tipo=='chiste')preguntar('Contame un chiste corto y tierno.');
  if(tipo=='resumen')preguntar('Dame el resumen de la manana: fecha, clima en Martinez, una noticia importante de hoy y un dato curioso.');}
-function cambiarMic(){
- micSiempre=!micSiempre;
- localStorage.setItem('pudin_mic',micSiempre?'siempre':'tocar');
- botonMic.innerHTML='Micrófono: '+(micSiempre?'Siempre':'Al tocar');
- if(activo&&!ocupado){
-  if(micSiempre)escuchar();
-  else{detenerMicrofono();estado.innerHTML='Tocame para hablar';}}}
 function cambiarVoz(){
  indiceVoz=(indiceVoz+1)%voces.length;VOZ=voces[indiceVoz];
  localStorage.setItem('pudin_voz',indiceVoz);botonVoz.innerHTML='Voz: '+VOZ;
  decir('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
 function cambiarTono(){
  indiceTono=(indiceTono+1)%3;
- localStorage.setItem('pudin_tono',indiceTono);
+ localStorage.setItem('pudin_tono2',indiceTono);
  botonTono.innerHTML='Tono: '+nombresTono[indiceTono];
  decir('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
 setInterval(function(){
  var p=document.getElementsByClassName('parpado');
- for(var i=0;i<p.length;i++)p[i].setAttribute('height',esNoche()?'34':'54');
- setTimeout(function(){for(var i=0;i<p.length;i++)p[i].setAttribute('height',esNoche()?'20':'0');},150);},3800);
+ for(var i=0;i<p.length;i++)p[i].setAttribute('height','44');
+ setTimeout(function(){for(var i=0;i<p.length;i++)p[i].setAttribute('height',esNoche()?'18':'0');},150);},3800);
 setInterval(function(){
- var x=-5+Math.floor(Math.random()*11),y=-4+Math.floor(Math.random()*9);
+ var x=-4+Math.floor(Math.random()*9),y=-3+Math.floor(Math.random()*7);
  var pup=document.getElementsByClassName('pupila');
  for(var i=0;i<pup.length;i++){
    pup[i].style.webkitTransform='translate('+x+'px,'+y+'px)';
    pup[i].style.transform='translate('+x+'px,'+y+'px)';}},2600);
-function fin(){ocupado=false;boca.setAttribute('ry','3');
- if(activo){
-  if(micSiempre){estado.innerHTML='Escuchando...';programarEscucha(800);}
-  else estado.innerHTML='Tocame para hablar';}
- else estado.innerHTML='Estoy apagado';}
+function fin(){ocupado=false;boca.setAttribute('ry','7');
+ if(activo){estado.innerHTML='Escuchando';programarEscucha(800);}
+ else estado.innerHTML='No escuchando';}
 function hablarLocal(t){
  estado.innerHTML='Hablando con voz de la tablet';
  var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';
@@ -241,7 +220,7 @@ function hablar(t){
      a.volume=esNoche()?0.6:1;
      estado.innerHTML='Hablando con '+VOZ;
      var abierta=false;
-     var mover=setInterval(function(){abierta=!abierta;boca.setAttribute('ry',abierta?'11':'3');},200);
+     var mover=setInterval(function(){abierta=!abierta;boca.setAttribute('ry',abierta?'13':'5');},200);
      a.onended=function(){clearInterval(mover);fin();};
      a.onerror=function(){clearInterval(mover);hablarLocal(t);};
      var promesa=a.play();
@@ -253,7 +232,7 @@ function hablar(t){
   generationConfig:{responseModalities:['AUDIO'],
    speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOZ}}}}};
  xhr.send(JSON.stringify(datos));}
-function comandoLocal(t){
+ function comandoLocal(t){
  var s=t.toLowerCase(),a=new Date(),m;
  if(s.indexOf('qué hora')>=0||s.indexOf('que hora')>=0){
   decir('Son las '+a.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'.');return true;}
@@ -289,7 +268,7 @@ function comandoLocal(t){
    try{var res=Function('return ('+expr+')')();
     decir('Eso da '+res+'.');return true;}catch(e){}}}
  return false;}
- function necesitaBusqueda(t){
+function necesitaBusqueda(t){
  t=t.toLowerCase();
  var claves=['clima','tiempo','lluvia','temperatura','noticia','hoy','manana','mañana','ayer',
   'dolar','dólar','precio','partido','resultado','futbol','fútbol','juega','jugó','jugo',
@@ -338,38 +317,35 @@ function detenerMicrofono(){
  if(rec){var r=rec;rec=null;r.onresult=null;r.onerror=null;r.onend=null;
    try{r.stop();}catch(e){}}}
 function programarEscucha(espera){
- if(!micSiempre||temporizador||escuchando)return;
+ if(temporizador||escuchando)return;
  temporizador=setTimeout(function(){temporizador=null;escuchar();},espera);}
 function escuchar(){
  if(!activo||ocupado||escuchando)return;
  var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
  rec=new Rec();rec.lang='es-AR';rec.continuous=false;
- escuchando=true;estado.innerHTML='Escuchando...';
+ escuchando=true;estado.innerHTML='Escuchando';
  rec.onresult=function(e){
    escuchando=false;
    var t=e.results[0][0].transcript;
    texto.innerHTML='Vos: '+t;preguntar(t);};
  rec.onerror=function(e){
    escuchando=false;
-   if(activo&&!ocupado){
-     if(micSiempre)programarEscucha(1800);
-     else estado.innerHTML='Tocame para hablar';}};
+   if(activo&&!ocupado)programarEscucha(1800);};
  rec.onend=function(){
    escuchando=false;
-   if(activo&&!ocupado){
-     if(micSiempre)programarEscucha(1800);
-     else if(estado.innerHTML=='Escuchando...')estado.innerHTML='Tocame para hablar';}};
+   if(activo&&!ocupado)programarEscucha(1800);};
  try{rec.start();}
  catch(e){escuchando=false;programarEscucha(1800);}}
 function alternar(){
  activo=!activo;
- if(activo){boton.innerHTML='ON';boton.className='';
-   texto.innerHTML=micSiempre?'Hola, soy Pudin. Te escucho.':'Hola, soy Pudin. Tocame para hablar.';
-   estado.innerHTML=micSiempre?'Escuchando...':'Tocame para hablar';
+ if(activo){boton.innerHTML='Escuchando';boton.className='';
+   texto.innerHTML='Hola, soy Pudin. Te escucho.';
+   estado.innerHTML='Escuchando';
    if(navigator.wakeLock)navigator.wakeLock.request('screen').then(
      function(b){bloqueoPantalla=b;},function(){});
-   if(micSiempre)escuchar();}
- else{boton.innerHTML='OFF';boton.className='apagado';
+   escuchar();}
+ else{boton.innerHTML='No escuchando';boton.className='apagado';
+   estado.innerHTML='No escuchando';
    detenerMicrofono();speechSynthesis.cancel();
    if(bloqueoPantalla){bloqueoPantalla.release();bloqueoPantalla=null;}}}
 </script></body></html>
