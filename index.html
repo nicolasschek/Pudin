@@ -1,44 +1,46 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Troko casero</title>
+<title>Pudin</title>
 <style>
 body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}
-#ojos{font-size:110px;margin-top:18vh;letter-spacing:30px}
+#ojos{font-size:110px;margin-top:15vh;letter-spacing:30px}
 #estado{font-size:22px;color:#9f9;margin:20px}
 #texto{font-size:20px;padding:0 24px;line-height:1.4}
-button{font-size:22px;padding:16px 28px;border-radius:30px;border:0}
+button{font-size:22px;padding:16px 28px;border-radius:30px;border:0;margin:6px}
+#chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 </style></head><body>
 <div id="ojos">● ●</div>
 <div id="estado">Tocame para hablar</div>
 <div id="texto"></div><br>
-<button onclick="escuchar()">Hablar</button>
+<button onclick="escuchar()">Hablar</button><br>
+<button id="chico" onclick="localStorage.removeItem('gemini_key');location.reload();">Cambiar clave</button>
 <script>
 var clave=localStorage.getItem('gemini_key');
-if(!clave){clave=prompt('Pega tu clave de Gemini');localStorage.setItem('gemini_key',clave);}
+if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key',clave);}
 var ojos=document.getElementById('ojos'),estado=document.getElementById('estado'),texto=document.getElementById('texto');
 setInterval(function(){ojos.innerHTML='- -';setTimeout(function(){ojos.innerHTML='● ●';},180);},4000);
 function hablar(t){estado.innerHTML='Hablando';ojos.innerHTML='^ ^';
- var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.rate=1;
+ var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';
  u.onend=function(){estado.innerHTML='Tocame para hablar';ojos.innerHTML='● ●';};
  speechSynthesis.speak(u);}
 function preguntar(pregunta){
  estado.innerHTML='Pensando...';ojos.innerHTML='● ○';
  var xhr=new XMLHttpRequest();
- xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key='+clave,true);
+ xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent',true);
  xhr.setRequestHeader('Content-Type','application/json');
+ xhr.setRequestHeader('x-goog-api-key',clave);
  xhr.onreadystatechange=function(){if(xhr.readyState==4){
    try{var r=JSON.parse(xhr.responseText);
    var resp=r.candidates[0].content.parts[0].text;
    texto.innerHTML=resp;hablar(resp);}
    catch(e){texto.innerHTML='Error: '+xhr.responseText;estado.innerHTML='Algo fallo';}
  }};
- var datos={contents:[{parts:[{text:'Sos un asistente de escritorio simpatico, breve y en espanol rioplatense. Responde en maximo 3 frases cortas, sin markdown. Usuario: '+pregunta}]}]};
+ var datos={contents:[{parts:[{text:'Sos Pudin, un asistente de escritorio simpatico, breve y en espanol rioplatense. Responde en maximo 3 frases cortas, sin markdown. Usuario: '+pregunta}]}]};
  xhr.send(JSON.stringify(datos));}
 function escuchar(){
  var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Rec){alert('Este navegador no reconoce voz');return;}
- var rec=new Rec();rec.lang='es-AR';rec.interimResults=false;
+ var rec=new Rec();rec.lang='es-AR';
  estado.innerHTML='Escuchando...';ojos.innerHTML='◎ ◎';
  rec.onresult=function(e){var t=e.results[0][0].transcript;texto.innerHTML='Vos: '+t;preguntar(t);};
  rec.onerror=function(e){estado.innerHTML='No te escuche, proba de nuevo';ojos.innerHTML='● ●';};
