@@ -15,7 +15,7 @@ button.apagado{background:#a33}
 .chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 .rapido{font-size:16px;padding:10px 16px;background:#2a4a6a;color:#fff}
 </style></head><body>
-<div id="version">v29</div>
+<div id="version">v30</div>
 <div id="escena">
 <svg viewBox="0 35 360 320" width="370" style="max-width:96vw">
  <g id="paraguas" style="display:none">
@@ -187,7 +187,7 @@ function hablar(t){
  estado.innerHTML='Preparando voz...';
  var estilo=estilos[indiceEstilo];
  var xhr=new XMLHttpRequest();
- xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent',true);
+ xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent',true);
  xhr.setRequestHeader('Content-Type','application/json');
  xhr.setRequestHeader('x-goog-api-key',clave);
  xhr.onreadystatechange=function(){if(xhr.readyState==4){
