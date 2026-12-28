@@ -19,20 +19,37 @@ button{font-size:22px;padding:16px 28px;border-radius:30px;border:0;margin:6px}
 var clave=localStorage.getItem('gemini_key2');
 if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key2',clave);}
 var ojos=document.getElementById('ojos'),estado=document.getElementById('estado'),texto=document.getElementById('texto');
-setInterval(function(){ojos.innerHTML='- -';setTimeout(function(){ojos.innerHTML='● ●';},180);},4000);
-function hablar(t){estado.innerHTML='Hablando';
- var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';
- u.pitch=1.15;u.rate=1.02;
+var VOZ='Leda';
+setInterval(function(){if(estado.innerHTML=='Tocame para hablar'){ojos.innerHTML='- -';setTimeout(function(){ojos.innerHTML='● ●';},180);}},4000);
+function fin(){estado.innerHTML='Tocame para hablar';ojos.innerHTML='● ●';}
+function hablarLocal(t){
+ var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.pitch=1.15;
  var voces=speechSynthesis.getVoices();
- for(var i=0;i<voces.length;i++){
-   if(voces[i].lang.indexOf('es')==0){u.voice=voces[i];break;}
- }
- var boca=setInterval(function(){
-   ojos.innerHTML=(ojos.innerHTML=='^ ^')?'^ o':'^ ^';
- },220);
- u.onend=function(){clearInterval(boca);
-   estado.innerHTML='Tocame para hablar';ojos.innerHTML='● ●';};
- speechSynthesis.speak(u);}
+ for(var i=0;i<voces.length;i++){if(voces[i].lang.indexOf('es')==0){u.voice=voces[i];break;}}
+ u.onend=fin;speechSynthesis.speak(u);}
+function hablar(t){
+ estado.innerHTML='Preparando voz...';
+ var xhr=new XMLHttpRequest();
+ xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent',true);
+ xhr.setRequestHeader('Content-Type','application/json');
+ xhr.setRequestHeader('x-goog-api-key',clave);
+ xhr.onreadystatechange=function(){if(xhr.readyState==4){
+   try{
+     var r=JSON.parse(xhr.responseText);
+     var audio=r.candidates[0].content.parts[0].inlineData.data;
+     var a=new Audio('data:audio/wav;base64,'+audio);
+     estado.innerHTML='Hablando';
+     var boca=setInterval(function(){ojos.innerHTML=(ojos.innerHTML=='^ ^')?'^ o':'^ ^';},220);
+     a.onended=function(){clearInterval(boca);fin();};
+     a.onerror=function(){clearInterval(boca);hablarLocal(t);};
+     a.play();
+   }catch(e){hablarLocal(t);}
+ }};
+ xhr.onerror=function(){hablarLocal(t);};
+ var datos={contents:[{parts:[{text:t}]}],
+  generationConfig:{responseModalities:['AUDIO'],
+   speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOZ}}}}};
+ xhr.send(JSON.stringify(datos));}
 function preguntar(pregunta){
  estado.innerHTML='Pensando...';ojos.innerHTML='● ○';
  var xhr=new XMLHttpRequest();
