@@ -14,10 +14,10 @@ button{font-size:22px;padding:16px 28px;border-radius:30px;border:0;margin:6px}
 <div id="estado">Tocame para hablar</div>
 <div id="texto"></div><br>
 <button onclick="escuchar()">Hablar</button><br>
-<button id="chico" onclick="localStorage.removeItem('gemini_key');location.reload();">Cambiar clave</button>
+<button id="chico" onclick="localStorage.removeItem('gemini_key2');location.reload();">Cambiar clave</button>
 <script>
-var clave=localStorage.getItem('gemini_key');
-if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key',clave);}
+var clave=localStorage.getItem('gemini_key2');
+if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key2',clave);}
 var ojos=document.getElementById('ojos'),estado=document.getElementById('estado'),texto=document.getElementById('texto');
 setInterval(function(){ojos.innerHTML='- -';setTimeout(function(){ojos.innerHTML='● ●';},180);},4000);
 function hablar(t){estado.innerHTML='Hablando';ojos.innerHTML='^ ^';
@@ -27,18 +27,16 @@ function hablar(t){estado.innerHTML='Hablando';ojos.innerHTML='^ ^';
 function preguntar(pregunta){
  estado.innerHTML='Pensando...';ojos.innerHTML='● ○';
  var xhr=new XMLHttpRequest();
- xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',true);
+ xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',true);
  xhr.setRequestHeader('Content-Type','application/json');
- xhr.setRequestHeader('Authorization','Bearer '+clave);
+ xhr.setRequestHeader('x-goog-api-key',clave);
  xhr.onreadystatechange=function(){if(xhr.readyState==4){
    try{var r=JSON.parse(xhr.responseText);
-   var resp=r.choices[0].message.content;
+   var resp=r.candidates[0].content.parts[0].text;
    texto.innerHTML=resp;hablar(resp);}
    catch(e){texto.innerHTML='Error: '+xhr.responseText;estado.innerHTML='Algo fallo';}
  }};
- var datos={model:'gemini-3.5-flash-lite',messages:[
-  {role:'system',content:'Sos Pudin, un asistente de escritorio simpatico, breve y en espanol rioplatense. Responde en maximo 3 frases cortas, sin markdown.'},
-  {role:'user',content:pregunta}]};
+ var datos={contents:[{parts:[{text:'Sos Pudin, un asistente de escritorio simpatico, breve y en espanol rioplatense. Responde en maximo 3 frases cortas, sin markdown. Usuario: '+pregunta}]}]};
  xhr.send(JSON.stringify(datos));}
 function escuchar(){
  var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
