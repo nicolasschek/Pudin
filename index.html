@@ -17,7 +17,7 @@ button.apagado{background:#a33}
 #video{width:130px;border-radius:14px;border:3px solid #444;margin-top:6px;
  -webkit-transform:scaleX(-1);transform:scaleX(-1);display:none}
 </style></head><body>
-<div id="version">v32</div>
+<div id="version">v33</div>
 <div id="escena">
 <svg viewBox="0 35 360 320" width="370" style="max-width:96vw">
  <g id="paraguas" style="display:none">
@@ -53,8 +53,8 @@ button.apagado{background:#a33}
   onclick="tocarZona(event,'cara')"/>
  <ellipse class="mejilla" cx="122" cy="302" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
  <ellipse class="mejilla" cx="238" cy="302" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
- <path d="M120 256 L142 262" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/>
- <path d="M240 256 L218 262" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/>
+ <path id="cejaIzq" d="M118 258 Q138 250 158 258" stroke="#5a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path id="cejaDer" d="M202 258 Q222 250 242 258" stroke="#5a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
  <g>
   <circle cx="138" cy="284" r="20" fill="#fff" stroke="#5a3a1a" stroke-width="4"/>
   <g class="pupila"><circle cx="138" cy="285" r="10" fill="#222"/><circle cx="134" cy="281" r="3" fill="#fff"/></g>
@@ -96,7 +96,8 @@ var estado=document.getElementById('estado'),texto=document.getElementById('text
  boton=document.getElementById('boton'),boca=document.getElementById('boca'),
  botonEstilo=document.getElementById('botonEstilo'),
  botonCamara=document.getElementById('botonCamara'),
- video=document.getElementById('video'),lienzo=document.getElementById('lienzo');
+ video=document.getElementById('video'),lienzo=document.getElementById('lienzo'),
+ cejaIzq=document.getElementById('cejaIzq'),cejaDer=document.getElementById('cejaDer');
 var estilos=[
  {nombre:'Tierna',voz:'Leda',tono:1.3},
  {nombre:'Anime',voz:'Laomedeia',tono:1.4},
@@ -106,7 +107,7 @@ var indiceEstilo=parseInt(localStorage.getItem('pudin_estilo')||'1',10);
 if(isNaN(indiceEstilo)||indiceEstilo<0||indiceEstilo>3)indiceEstilo=1;
 botonEstilo.innerHTML='Estilo: '+estilos[indiceEstilo].nombre;
 var activo=false,ocupado=false,rec=null,historia=[],perfil={},bloqueoPantalla=null;
-var escuchando=false,temporizador=null;
+var escuchando=false,temporizador=null,temporizadorCara=null;
 var camaraActiva=false,flujoCamara=null,fotoPendiente=null,claveCache=null;
 try{historia=JSON.parse(localStorage.getItem('pudin_historia')||'[]');}catch(e){historia=[];}
 try{perfil=JSON.parse(localStorage.getItem('pudin_perfil')||'{}');}catch(e){perfil={};}
@@ -152,12 +153,23 @@ function necesitaVision(t){
   'qué estoy haciendo','reconoceme','reconocé','ves algo','en la camara','en la cámara','foto'];
  for(var i=0;i<claves.length;i++)if(t.indexOf(claves[i])>=0)return true;
  return false;}
+var cejas={
+ neutro:['M118 258 Q138 250 158 258','M202 258 Q222 250 242 258'],
+ contento:['M118 250 Q138 240 158 250','M202 250 Q222 240 242 250'],
+ sorprendido:['M118 244 Q138 236 158 244','M202 244 Q222 236 242 244'],
+ avergonzado:['M118 262 Q140 248 158 250','M202 250 Q220 248 242 262'],
+ triste:['M118 264 Q140 250 158 252','M202 252 Q220 250 242 264'],
+ enojado:['M118 250 L158 262','M242 250 L202 262']};
 function expresion(tipo){
+ var par=cejas[tipo]||cejas.neutro;
+ cejaIzq.setAttribute('d',par[0]);cejaDer.setAttribute('d',par[1]);
  var m=document.getElementsByClassName('mejilla');
  for(var i=0;i<m.length;i++){
    m[i].setAttribute('rx',tipo=='avergonzado'?'23':'15');
    m[i].setAttribute('opacity',tipo=='avergonzado'?'1':'.8');}
- if(tipo=='sorprendido')boca.setAttribute('ry','13');}
+ if(tipo=='sorprendido')boca.setAttribute('ry','13');
+ if(temporizadorCara)clearTimeout(temporizadorCara);
+ temporizadorCara=setTimeout(function(){expresion('neutro');},4000);}
 function ropaSegun(t){
  t=t.toLowerCase();
  document.getElementById('paraguas').style.display=
@@ -168,6 +180,9 @@ function reaccionar(t){
  var s=t.toLowerCase();
  if(s.indexOf('vergüenza')>=0||s.indexOf('verguenza')>=0||s.indexOf('gracias')>=0)expresion('avergonzado');
  else if(s.indexOf('increíble')>=0||s.indexOf('increible')>=0||s.indexOf('wow')>=0)expresion('sorprendido');
+ else if(s.indexOf('jaja')>=0||s.indexOf('feliz')>=0||s.indexOf('genial')>=0||s.indexOf('me encanta')>=0)expresion('contento');
+ else if(s.indexOf('triste')>=0||s.indexOf('perdón')>=0||s.indexOf('perdon')>=0)expresion('triste');
+ else if(s.indexOf('enojado')>=0||s.indexOf('enojo')>=0)expresion('enojado');
  ropaSegun(t);}
 function decir(t){texto.innerHTML=t;ocupado=true;detenerMicrofono();reaccionar(t);hablar(t);}
 function tocarZona(e,zona){
@@ -176,6 +191,7 @@ function tocarZona(e,zona){
  var frases=zona=='gorro'?
   ['Ese es mi gorro favorito, no me lo saques.','Jaja, me haces cosquillas en el gorro.','Te gusta mi gorro? A mi me encanta.']:
   ['Jaja, cosquillas no.','Hola. Estoy aca, te escucho.','Eso me da risa, para.'];
+ expresion('contento');
  decir(frases[Math.floor(Math.random()*frases.length)]);}
 function rapido(tipo){
  if(ocupado)return;
@@ -353,9 +369,10 @@ function preguntarCon(pregunta,buscar,puedeReintentar){
  if(perfil.comida)datosPerfil+=' Su comida favorita es '+perfil.comida+'.';
  var contenidos=historia.slice(-8);
  if(fotoPendiente){
+  var foto=fotoPendiente;
   contenidos=contenidos.slice(0,-1);
   contenidos.push({role:'user',parts:[{text:pregunta},
-   {inlineData:{mimeType:'image/jpeg',data:[STRIPPED]
+   {inlineData:{mimeType:'image/jpeg',data : foto}}]});}
  var datos={
   systemInstruction:{parts:[{text:'Sos Pudin, un asistente simpatico y tierno con cara de Chopper. Hablas en espanol rioplatense, en maximo 3 frases cortas, sin markdown ni emojis.'+datosPerfil+' Hoy es '+hoy+', son las '+hora+', en Martinez, Buenos Aires. Si te llega una foto, es lo que ves por tu camara: describilo con ternura, sin inventar. Para clima da temperatura actual, maxima, minima y si llueve. Para futbol da resultado exacto y si ya termino. Si no tenes un dato seguro, decilo. Nunca leas enlaces.'}]},
   contents:contenidos,
