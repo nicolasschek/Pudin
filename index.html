@@ -5,51 +5,89 @@
 <style>
 body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:center}
 #version{color:#555;font-size:14px;padding-top:10px}
-#cara{width:260px;height:230px;margin:6vh auto 0;position:relative;
- background:#ffe9b8;border-radius:48% 48% 46% 46%/58% 58% 42% 42%;
- box-shadow:0 18px 0 rgba(0,0,0,.25)}
-#caramelo{position:absolute;top:-6px;left:8px;right:8px;height:78px;
- background:#c46a1b;border-radius:50% 50% 46% 54%/70% 70% 40% 40%}
-.ojo{position:absolute;top:102px;width:52px;height:64px;background:#fff;border-radius:50%;overflow:hidden}
-#ojoIzq{left:52px}#ojoDer{right:52px}
+#escena{width:320px;margin:5vh auto 0;position:relative}
+#cara{width:280px;height:240px;margin:0 auto;position:relative;z-index:2;
+ background:#ffe9b8;
+ border-radius:46% 46% 38% 38%/34% 34% 22% 22%;
+ -webkit-clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);
+ clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);
+ -webkit-animation:temblar 3s ease-in-out infinite;
+ animation:temblar 3s ease-in-out infinite;
+ -webkit-transform-origin:50% 100%;transform-origin:50% 100%}
+@-webkit-keyframes temblar{0%,100%{-webkit-transform:scale(1,1)}50%{-webkit-transform:scale(1.02,.98)}}
+@keyframes temblar{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.98)}}
+#caramelo{position:absolute;top:-4px;left:6%;right:6%;height:86px;background:#b85c14;
+ border-radius:48% 48% 44% 44%/62% 62% 46% 46%}
+.gota{position:absolute;top:58px;width:30px;background:#b85c14;border-radius:0 0 20px 20px}
+#gota1{left:44px;height:52px}#gota2{left:118px;height:34px}#gota3{right:46px;height:64px}
+#brilloCaramelo{position:absolute;top:14px;left:52px;width:74px;height:22px;
+ background:rgba(255,255,255,.35);border-radius:50%;
+ -webkit-transform:rotate(-8deg);transform:rotate(-8deg)}
+.ojo{position:absolute;top:118px;width:52px;height:64px;background:#fff;border-radius:50%;overflow:hidden}
+#ojoIzq{left:58px}#ojoDer{right:58px}
 .pupila{position:absolute;top:18px;left:14px;width:24px;height:30px;background:#2b1a12;border-radius:50%;
  transition:left .3s,top .3s}
 .brillo{position:absolute;top:22px;left:20px;width:8px;height:8px;background:#fff;border-radius:50%}
 .parpado{position:absolute;top:0;left:0;right:0;height:0;background:#ffe9b8;transition:height .12s}
-.cachete{position:absolute;top:152px;width:38px;height:22px;background:#ffb3a0;border-radius:50%;opacity:.85}
-#cacheteIzq{left:28px}#cacheteDer{right:28px}
-#boca{position:absolute;top:158px;left:50%;margin-left:-17px;width:34px;height:18px;
- border-bottom:5px solid #7a3b12;border-radius:50%;transition:height .1s,background .1s}
+.cachete{position:absolute;top:168px;width:40px;height:22px;background:#ffb3a0;border-radius:50%;opacity:.9}
+#cacheteIzq{left:30px}#cacheteDer{right:30px}
+#boca{position:absolute;top:176px;left:50%;margin-left:-17px;width:34px;height:18px;
+ border-bottom:5px solid #7a3b12;border-radius:50%}
 #boca.abierta{height:26px;background:#7a3b12;border-radius:0 0 30px 30px}
-#estado{font-size:22px;color:#9f9;margin:24px 10px 10px}
+#plato{width:330px;height:52px;margin:-24px auto 0;background:#e8e4f2;border-radius:50%;
+ box-shadow:0 14px 24px rgba(0,0,0,.45);position:relative;z-index:1}
+#plato:before{content:'';position:absolute;top:8px;left:36px;right:36px;height:34px;
+ background:#cfc8e4;border-radius:50%}
+#estado{font-size:22px;color:#9f9;margin:22px 10px 10px}
 #texto{font-size:20px;padding:0 24px;line-height:1.4;word-wrap:break-word;min-height:56px}
 button{font-size:24px;padding:18px 34px;border-radius:40px;border:0;margin:6px;background:#3a3;color:#fff}
 button.apagado{background:#a33}
-#chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
+.chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 </style></head><body>
-<div id="version">v11</div>
-<div id="cara">
- <div id="caramelo"></div>
- <div class="ojo" id="ojoIzq"><div class="pupila"></div><div class="brillo"></div><div class="parpado"></div></div>
- <div class="ojo" id="ojoDer"><div class="pupila"></div><div class="brillo"></div><div class="parpado"></div></div>
- <div class="cachete" id="cacheteIzq"></div>
- <div class="cachete" id="cacheteDer"></div>
- <div id="boca"></div>
+<div id="version">v12</div>
+<div id="escena">
+ <div id="cara">
+  <div id="caramelo"></div>
+  <div class="gota" id="gota1"></div>
+  <div class="gota" id="gota2"></div>
+  <div class="gota" id="gota3"></div>
+  <div id="brilloCaramelo"></div>
+  <div class="ojo" id="ojoIzq"><div class="pupila"></div><div class="brillo"></div><div class="parpado"></div></div>
+  <div class="ojo" id="ojoDer"><div class="pupila"></div><div class="brillo"></div><div class="parpado"></div></div>
+  <div class="cachete" id="cacheteIzq"></div>
+  <div class="cachete" id="cacheteDer"></div>
+  <div id="boca"></div>
+ </div>
+ <div id="plato"></div>
 </div>
 <div id="estado">Estoy apagado</div>
 <div id="texto"></div>
 <button id="boton" class="apagado" onclick="alternar()">OFF</button><br>
-<button id="chico" onclick="localStorage.removeItem('pudin_historia');texto.innerHTML='Memoria borrada';">Borrar memoria</button>
-<button id="chico" onclick="localStorage.removeItem('gemini_key2');location.reload();">Cambiar clave</button>
+<button class="chico" id="botonVoz" onclick="cambiarVoz()">Voz: Leda</button>
+<button class="chico" onclick="localStorage.removeItem('pudin_historia');texto.innerHTML='Memoria borrada';">Borrar memoria</button>
+<button class="chico" onclick="localStorage.removeItem('gemini_key2');location.reload();">Cambiar clave</button>
 <script>
 var clave=localStorage.getItem('gemini_key2');
 if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key2',clave);}
 var estado=document.getElementById('estado'),texto=document.getElementById('texto'),
- boton=document.getElementById('boton'),boca=document.getElementById('boca');
-var VOZ='Leda',activo=false,ocupado=false,rec=null;
+ boton=document.getElementById('boton'),boca=document.getElementById('boca'),
+ botonVoz=document.getElementById('botonVoz');
+var voces=['Leda','Achernar','Laomedeia','Zephyr','Aoede'];
+var indiceVoz=parseInt(localStorage.getItem('pudin_voz')||'0',10);
+if(isNaN(indiceVoz)||indiceVoz<0||indiceVoz>=voces.length)indiceVoz=0;
+var VOZ=voces[indiceVoz];
+botonVoz.innerHTML='Voz: '+VOZ;
+var activo=false,ocupado=false,rec=null;
 var historia=[];
 try{historia=JSON.parse(localStorage.getItem('pudin_historia')||'[]');}catch(e){historia=[];}
 function guardar(){historia=historia.slice(-20);localStorage.setItem('pudin_historia',JSON.stringify(historia));}
+function cambiarVoz(){
+ indiceVoz=(indiceVoz+1)%voces.length;VOZ=voces[indiceVoz];
+ localStorage.setItem('pudin_voz',indiceVoz);
+ botonVoz.innerHTML='Voz: '+VOZ;
+ ocupado=true;
+ if(rec)try{rec.stop();}catch(e){}
+ hablar('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
 setInterval(function(){
  var p=document.getElementsByClassName('parpado');
  for(var i=0;i<p.length;i++)p[i].style.height='64px';
@@ -67,8 +105,8 @@ function fin(){
 function hablarLocal(t){
  estado.innerHTML='Hablando con voz de la tablet';
  var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.pitch=1.15;
- var voces=speechSynthesis.getVoices();
- for(var i=0;i<voces.length;i++){if(voces[i].lang.indexOf('es')==0){u.voice=voces[i];break;}}
+ var vs=speechSynthesis.getVoices();
+ for(var i=0;i<vs.length;i++){if(vs[i].lang.indexOf('es')==0){u.voice=vs[i];break;}}
  u.onend=fin;speechSynthesis.speak(u);}
 function hacerWav(b64){
  var bin=atob(b64),n=bin.length,bytes=new Uint8Array(n);
@@ -94,7 +132,7 @@ function hablar(t){
      var r=JSON.parse(xhr.responseText);
      var parte=r.candidates[0].content.parts[0].inlineData;
      var a=new Audio(hacerWav(parte.data));
-     estado.innerHTML='Hablando con Leda';
+     estado.innerHTML='Hablando con '+VOZ;
      var mover=setInterval(function(){boca.className=(boca.className=='abierta')?'':'abierta';},200);
      a.onended=function(){clearInterval(mover);fin();};
      a.onerror=function(){clearInterval(mover);hablarLocal(t);};
@@ -133,10 +171,8 @@ function escuchar(){
  rec.onresult=function(e){
    var t=e.results[0][0].transcript;
    texto.innerHTML='Vos: '+t;preguntar(t);};
- rec.onerror=function(e){
-   if(activo&&!ocupado)setTimeout(escuchar,600);};
- rec.onend=function(){
-   if(activo&&!ocupado)setTimeout(escuchar,400);};
+ rec.onerror=function(e){if(activo&&!ocupado)setTimeout(escuchar,600);};
+ rec.onend=function(){if(activo&&!ocupado)setTimeout(escuchar,400);};
  try{rec.start();}catch(e){setTimeout(escuchar,800);}}
 function alternar(){
  activo=!activo;
