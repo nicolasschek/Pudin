@@ -14,8 +14,10 @@ button{font-size:22px;padding:16px 30px;border-radius:40px;border:0;margin:6px;b
 button.apagado{background:#a33}
 .chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 .rapido{font-size:16px;padding:10px 16px;background:#2a4a6a;color:#fff}
+#video{width:130px;border-radius:14px;border:3px solid #444;margin-top:6px;
+ -webkit-transform:scaleX(-1);transform:scaleX(-1);display:none}
 </style></head><body>
-<div id="version">v30</div>
+<div id="version">v32</div>
 <div id="escena">
 <svg viewBox="0 35 360 320" width="370" style="max-width:96vw">
  <g id="paraguas" style="display:none">
@@ -73,13 +75,17 @@ button.apagado{background:#a33}
  </g>
 </svg>
 </div>
+<video id="video" autoplay playsinline muted></video>
+<canvas id="lienzo" width="640" height="480" style="display:none"></canvas>
 <div id="estado">No escuchando</div>
 <div id="texto"></div>
-<button id="boton" class="apagado" onclick="alternar()">No escuchando</button><br>
+<button id="boton" class="apagado" onclick="alternar()">No escuchando</button>
+<button id="botonCamara" class="apagado" onclick="alternarCamara()">Cámara: Apagada</button><br>
 <button class="rapido" onclick="rapido('clima')">Clima</button>
 <button class="rapido" onclick="rapido('noticias')">Noticias</button>
 <button class="rapido" onclick="rapido('chiste')">Chiste</button>
-<button class="rapido" onclick="rapido('resumen')">Resumen</button><br>
+<button class="rapido" onclick="rapido('resumen')">Resumen</button>
+<button class="rapido" onclick="rapido('mirame')">Mirame</button><br>
 <button class="chico" id="botonEstilo" onclick="cambiarEstilo()">Estilo: Anime</button><br>
 <button class="chico" onclick="localStorage.removeItem('pudin_historia');texto.innerHTML='Memoria borrada';">Borrar memoria</button>
 <button class="chico" onclick="localStorage.removeItem('gemini_key2');location.reload();">Cambiar clave</button>
@@ -88,17 +94,20 @@ var clave=localStorage.getItem('gemini_key2');
 if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key2',clave);}
 var estado=document.getElementById('estado'),texto=document.getElementById('texto'),
  boton=document.getElementById('boton'),boca=document.getElementById('boca'),
- botonEstilo=document.getElementById('botonEstilo');
+ botonEstilo=document.getElementById('botonEstilo'),
+ botonCamara=document.getElementById('botonCamara'),
+ video=document.getElementById('video'),lienzo=document.getElementById('lienzo');
 var estilos=[
- {nombre:'Tierna',voz:'Leda',tono:1.2,actuacion:'Say in a soft, sweet, high-pitched young voice, warm and gentle, in Spanish: '},
- {nombre:'Anime',voz:'Laomedeia',tono:1.3,actuacion:'Say in a very cute, high-pitched anime character voice, like a cheerful little kid, excited and expressive, in Spanish: '},
- {nombre:'Nene',voz:'Puck',tono:1.25,actuacion:'Say in a cute high-pitched little boy voice, cheerful and playful, in Spanish: '},
- {nombre:'Ardilla',voz:'Leda',tono:1.5,actuacion:'Say in a cheerful high-pitched voice, in Spanish: '}];
+ {nombre:'Tierna',voz:'Leda',tono:1.3},
+ {nombre:'Anime',voz:'Laomedeia',tono:1.4},
+ {nombre:'Nene',voz:'Puck',tono:1.35},
+ {nombre:'Ardilla',voz:'Leda',tono:1.55}];
 var indiceEstilo=parseInt(localStorage.getItem('pudin_estilo')||'1',10);
 if(isNaN(indiceEstilo)||indiceEstilo<0||indiceEstilo>3)indiceEstilo=1;
 botonEstilo.innerHTML='Estilo: '+estilos[indiceEstilo].nombre;
 var activo=false,ocupado=false,rec=null,historia=[],perfil={},bloqueoPantalla=null;
 var escuchando=false,temporizador=null;
+var camaraActiva=false,flujoCamara=null,fotoPendiente=null,claveCache=null;
 try{historia=JSON.parse(localStorage.getItem('pudin_historia')||'[]');}catch(e){historia=[];}
 try{perfil=JSON.parse(localStorage.getItem('pudin_perfil')||'{}');}catch(e){perfil={};}
 function guardar(){historia=historia.slice(-20);localStorage.setItem('pudin_historia',JSON.stringify(historia));}
@@ -111,6 +120,38 @@ setInterval(function(){
   estado.innerHTML=a.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+
    ' - '+a.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});}
 },1000);
+function alternarCamara(){
+ if(camaraActiva){
+  camaraActiva=false;
+  if(flujoCamara){var pistas=flujoCamara.getTracks();
+   for(var i=0;i<pistas.length;i++)pistas[i].stop();flujoCamara=null;}
+  video.style.display='none';
+  botonCamara.innerHTML='Cámara: Apagada';botonCamara.className='apagado';
+  texto.innerHTML='Camara apagada. Ya no te veo.';
+  return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  texto.innerHTML='Este navegador no deja usar la camara.';return;}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})
+ .then(function(flujo){
+   flujoCamara=flujo;camaraActiva=true;
+   video.srcObject=flujo;video.style.display='inline-block';
+   botonCamara.innerHTML='Cámara: Encendida';botonCamara.className='';
+   texto.innerHTML='Camara encendida. Ahora te veo, preguntame que veo.';
+ },function(){
+   texto.innerHTML='No me diste permiso para la camara. Revisa el candado del navegador.';});}
+function capturarFoto(){
+ if(!camaraActiva||!video.videoWidth)return null;
+ var ctx=lienzo.getContext('2d');
+ ctx.drawImage(video,0,0,640,480);
+ return lienzo.toDataURL('image/jpeg',0.6).split(',')[1];}
+function necesitaVision(t){
+ t=t.toLowerCase();
+ var claves=['que ves','qué ves','mirame','mírame','mira esto','mirá esto','que tengo','qué tengo',
+  'de que color','de qué color','como me veo','cómo me veo','que hay','qué hay','leeme','leé',
+  'esto que es','esto qué es','cuantos dedos','cuántos dedos','estoy sonriendo','que estoy haciendo',
+  'qué estoy haciendo','reconoceme','reconocé','ves algo','en la camara','en la cámara','foto'];
+ for(var i=0;i<claves.length;i++)if(t.indexOf(claves[i])>=0)return true;
+ return false;}
 function expresion(tipo){
  var m=document.getElementsByClassName('mejilla');
  for(var i=0;i<m.length;i++){
@@ -138,6 +179,19 @@ function tocarZona(e,zona){
  decir(frases[Math.floor(Math.random()*frases.length)]);}
 function rapido(tipo){
  if(ocupado)return;
+ if(tipo=='mirame'){
+  if(!camaraActiva)alternarCamara();
+  setTimeout(function(){
+   preguntar('Mirame por la camara y contame que ves: como estoy, que tengo puesto y que hay alrededor.');},1200);
+  return;}
+ if(tipo=='clima'||tipo=='noticias'||tipo=='resumen'){
+  try{
+   var guardado=JSON.parse(localStorage.getItem('pudin_cache_'+tipo)||'null');
+   if(guardado&&Date.now()-guardado.cuando<20*60000){
+    if(!activo)alternar();
+    decir(guardado.resp);return;}
+  }catch(e){}
+  claveCache=tipo;}
  if(!activo)alternar();
  if(tipo=='clima')preguntar('Como esta el clima hoy en Martinez y como va a estar manana?');
  if(tipo=='noticias')preguntar('Contame las noticias mas importantes de hoy en Argentina, en tres frases.');
@@ -159,7 +213,7 @@ setInterval(function(){
    pup[i].style.webkitTransform='translate('+x+'px,'+y+'px)';
    pup[i].style.transform='translate('+x+'px,'+y+'px)';}},2600);
 function fin(){ocupado=false;boca.setAttribute('ry','7');
- if(activo){estado.innerHTML='Escuchando';programarEscucha(800);}
+ if(activo){estado.innerHTML='Escuchando';programarEscucha(500);}
  else estado.innerHTML='No escuchando';}
 function hablarLocal(t){
  estado.innerHTML='Hablando con voz de la tablet';
@@ -187,7 +241,7 @@ function hablar(t){
  estado.innerHTML='Preparando voz...';
  var estilo=estilos[indiceEstilo];
  var xhr=new XMLHttpRequest();
- xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent',true);
+ xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent',true);
  xhr.setRequestHeader('Content-Type','application/json');
  xhr.setRequestHeader('x-goog-api-key',clave);
  xhr.onreadystatechange=function(){if(xhr.readyState==4){
@@ -208,7 +262,7 @@ function hablar(t){
    }catch(e){hablarLocal(t);}
  }};
  xhr.onerror=function(){hablarLocal(t);};
- var datos={contents:[{parts:[{text:estilo.actuacion+t}]}],
+ var datos={contents:[{parts:[{text:t}]}],
   generationConfig:{responseModalities:['AUDIO'],
    speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:estilo.voz}}}}};
  xhr.send(JSON.stringify(datos));}
@@ -258,26 +312,35 @@ function necesitaBusqueda(t){
  return false;}
 function preguntar(pregunta){
  if(comandoLocal(pregunta))return;
- preguntarCon(pregunta,necesitaBusqueda(pregunta),true);}
+ fotoPendiente=null;
+ if(necesitaVision(pregunta)){
+  if(camaraActiva)fotoPendiente=capturarFoto();
+  else{decir('Tengo la camara apagada. Encendela con el boton y preguntame de nuevo.');return;}}
+ preguntarCon(pregunta,!fotoPendiente&&necesitaBusqueda(pregunta),true);}
 function preguntarCon(pregunta,buscar,puedeReintentar){
  ocupado=true;detenerMicrofono();
- estado.innerHTML=buscar?'Buscando...':'Pensando...';
+ estado.innerHTML=fotoPendiente?'Mirando...':(buscar?'Buscando...':'Pensando...');
  if(puedeReintentar)historia.push({role:'user',parts:[{text:pregunta}]});
- var modelo=buscar?'gemini-3.5-flash':'gemini-3.5-flash-lite';
  var xhr=new XMLHttpRequest();
- xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/'+modelo+':generateContent',true);
+ xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',true);
  xhr.setRequestHeader('Content-Type','application/json');
  xhr.setRequestHeader('x-goog-api-key',clave);
  xhr.onreadystatechange=function(){if(xhr.readyState==4){
-   if((xhr.status==429||xhr.status==503)&&puedeReintentar){
+   if(xhr.status==503&&puedeReintentar){
      estado.innerHTML='Google esta ocupado, reintento...';
-     setTimeout(function(){preguntarCon(pregunta,buscar,false);},3000);return;}
+     setTimeout(function(){preguntarCon(pregunta,buscar,false);},2000);return;}
+   fotoPendiente=null;
    try{var r=JSON.parse(xhr.responseText);
    var resp='',partes=r.candidates[0].content.parts;
    for(var i=0;i<partes.length;i++)if(partes[i].text)resp+=partes[i].text;
    historia.push({role:'model',parts:[{text:resp}]});guardar();
+   if(claveCache){
+    localStorage.setItem('pudin_cache_'+claveCache,
+     JSON.stringify({resp:resp,cuando:Date.now()}));
+    claveCache=null;}
    texto.innerHTML=resp;reaccionar(resp);hablar(resp);}
    catch(e){
+     claveCache=null;
      if(xhr.status==429){texto.innerHTML='Me quede sin cuota gratis por un rato. Probame de nuevo en unos minutos.';hablarLocal(texto.innerHTML);}
      else{texto.innerHTML='Error '+xhr.status+': '+xhr.responseText.substring(0,200);fin();}}
  }};
@@ -288,9 +351,15 @@ function preguntarCon(pregunta,buscar,puedeReintentar){
  if(perfil.nombre)datosPerfil+=' El usuario se llama '+perfil.nombre+'.';
  if(perfil.equipo)datosPerfil+=' Su equipo de futbol es '+perfil.equipo+'.';
  if(perfil.comida)datosPerfil+=' Su comida favorita es '+perfil.comida+'.';
+ var contenidos=historia.slice(-8);
+ if(fotoPendiente){
+  contenidos=contenidos.slice(0,-1);
+  contenidos.push({role:'user',parts:[{text:pregunta},
+   {inlineData:{mimeType:'image/jpeg',data:[STRIPPED]
  var datos={
-  systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio simpatico, tierno y un poco gracioso, con cara de Chopper. Hablas en espanol rioplatense, en maximo 3 frases cortas, sin markdown ni emojis. Recordas la conversacion anterior.'+datosPerfil+' Hoy es '+hoy+' y son las '+hora+' en Martinez, Buenos Aires, Argentina, donde vive el usuario. Cuando busques en Internet, verifica la fecha de la informacion y que sea de hoy o de la fecha que te piden, no de otro dia. Para clima, da temperatura actual, maxima, minima y si llueve, para Martinez. Para futbol, da el resultado exacto, los equipos y si el partido ya termino o a que hora juega. Si la busqueda no te da un dato seguro, decilo claramente en vez de inventar. Nunca leas enlaces en voz alta.'}]},
-  contents:historia};
+  systemInstruction:{parts:[{text:'Sos Pudin, un asistente simpatico y tierno con cara de Chopper. Hablas en espanol rioplatense, en maximo 3 frases cortas, sin markdown ni emojis.'+datosPerfil+' Hoy es '+hoy+', son las '+hora+', en Martinez, Buenos Aires. Si te llega una foto, es lo que ves por tu camara: describilo con ternura, sin inventar. Para clima da temperatura actual, maxima, minima y si llueve. Para futbol da resultado exacto y si ya termino. Si no tenes un dato seguro, decilo. Nunca leas enlaces.'}]},
+  contents:contenidos,
+  generationConfig:{maxOutputTokens:140,temperature:0.7}};
  if(buscar)datos.tools=[{google_search:{}}];
  xhr.send(JSON.stringify(datos));}
 function detenerMicrofono(){
@@ -312,12 +381,12 @@ function escuchar(){
    texto.innerHTML='Vos: '+t;preguntar(t);};
  rec.onerror=function(e){
    escuchando=false;
-   if(activo&&!ocupado)programarEscucha(1800);};
+   if(activo&&!ocupado)programarEscucha(1200);};
  rec.onend=function(){
    escuchando=false;
-   if(activo&&!ocupado)programarEscucha(1800);};
+   if(activo&&!ocupado)programarEscucha(1200);};
  try{rec.start();}
- catch(e){escuchando=false;programarEscucha(1800);}}
+ catch(e){escuchando=false;programarEscucha(1200);}}
 function alternar(){
  activo=!activo;
  if(activo){boton.innerHTML='Escuchando';boton.className='';
