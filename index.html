@@ -5,59 +5,67 @@
 <style>
 body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:center}
 #version{color:#555;font-size:14px;padding-top:10px}
-#escena{width:300px;margin:1vh auto 0;
+#escena{width:310px;margin:1vh auto 0;
  -webkit-animation:saltar 2.6s ease-in-out infinite;animation:saltar 2.6s ease-in-out infinite}
 @-webkit-keyframes saltar{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-8px)}}
 @keyframes saltar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .pupila{transition:-webkit-transform .3s;transition:transform .3s}
-#estado{font-size:22px;color:#9f9;margin:14px 10px 10px}
+#estado{font-size:22px;color:#9f9;margin:12px 10px 10px}
 #texto{font-size:20px;padding:0 24px;line-height:1.4;word-wrap:break-word;min-height:56px}
 button{font-size:24px;padding:18px 34px;border-radius:40px;border:0;margin:6px;background:#3a3;color:#fff}
 button.apagado{background:#a33}
 .chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 </style></head><body>
-<div id="version">v18</div>
+<div id="version">v19</div>
 <div id="escena">
-<svg viewBox="0 0 320 390" width="300">
- <ellipse cx="52" cy="150" rx="34" ry="58" fill="#c99a5b" transform="rotate(18 52 150)"/>
- <ellipse cx="268" cy="150" rx="34" ry="58" fill="#c99a5b" transform="rotate(-18 268 150)"/>
- <path d="M70 190 Q70 70 160 66 Q250 70 250 190 L70 190 Z" fill="#bfe3ea"/>
- <circle cx="105" cy="105" r="8" fill="#fff"/><circle cx="140" cy="88" r="8" fill="#fff"/>
- <circle cx="180" cy="88" r="8" fill="#fff"/><circle cx="215" cy="105" r="8" fill="#fff"/>
- <circle cx="88" cy="140" r="7" fill="#fff"/><circle cx="232" cy="140" r="7" fill="#fff"/>
- <path d="M105 185 Q105 105 160 102 Q215 105 215 185 Z" fill="#fff"/>
- <path d="M118 185 Q118 118 160 115 Q202 118 202 185 Z" fill="#f6a8c1"/>
- <path d="M138 132 L182 168 M182 132 L138 168" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
- <ellipse cx="160" cy="192" rx="96" ry="30" fill="#f6a8c1"/>
- <path d="M84 205 L92 258 L106 214 Z" fill="#bfe3ea"/>
- <path d="M236 205 L228 258 L214 214 Z" fill="#bfe3ea"/>
- <ellipse cx="76" cy="232" rx="22" ry="13" fill="#f3d3a4" transform="rotate(28 76 232)"/>
- <ellipse cx="244" cy="232" rx="22" ry="13" fill="#f3d3a4" transform="rotate(-28 244 232)"/>
- <ellipse cx="160" cy="232" rx="72" ry="52" fill="#fbe3bb"/>
- <ellipse cx="102" cy="252" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
- <ellipse cx="218" cy="252" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
+<svg viewBox="0 0 340 400" width="310">
+ <g stroke="#d9a55c" stroke-width="17" stroke-linecap="round" fill="none">
+  <path d="M78 178 Q34 150 30 92"/>
+  <path d="M48 138 Q22 132 12 108"/>
+  <path d="M38 112 Q18 96 20 70"/>
+  <path d="M262 178 Q306 150 310 92"/>
+  <path d="M292 138 Q318 132 328 108"/>
+  <path d="M302 112 Q322 96 320 70"/>
+ </g>
+ <path d="M58 202 Q54 62 170 56 Q286 62 282 202 L58 202 Z" fill="#a8d8e8"/>
+ <circle cx="96" cy="104" r="10" fill="#fff"/><circle cx="136" cy="82" r="10" fill="#fff"/>
+ <circle cx="204" cy="82" r="10" fill="#fff"/><circle cx="244" cy="104" r="10" fill="#fff"/>
+ <circle cx="76" cy="150" r="9" fill="#fff"/><circle cx="264" cy="150" r="9" fill="#fff"/>
+ <path d="M108 196 Q108 96 170 92 Q232 96 232 196 Z" fill="#fff"/>
+ <path d="M122 196 Q122 110 170 106 Q218 110 218 196 Z" fill="#f49ac1"/>
+ <path d="M140 128 L200 178 M200 128 L140 178" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+ <path d="M52 196 Q170 168 288 196 Q292 224 258 230 Q170 212 82 230 Q48 224 52 196 Z" fill="#f49ac1"/>
+ <path d="M70 218 L82 282 L102 228 Z" fill="#a8d8e8"/>
+ <path d="M270 218 L258 282 L238 228 Z" fill="#a8d8e8"/>
+ <path d="M78 244 Q40 236 34 262 Q52 282 84 268 Z" fill="#e8c39a"/>
+ <path d="M262 244 Q300 236 306 262 Q288 282 256 268 Z" fill="#e8c39a"/>
+ <ellipse cx="170" cy="252" rx="84" ry="58" fill="#e8c39a"/>
+ <ellipse cx="170" cy="272" rx="52" ry="38" fill="#fbe8c8"/>
+ <ellipse cx="104" cy="274" rx="16" ry="10" fill="#ffb3a0" opacity=".85"/>
+ <ellipse cx="236" cy="274" rx="16" ry="10" fill="#ffb3a0" opacity=".85"/>
  <g>
-  <ellipse cx="126" cy="236" rx="17" ry="20" fill="#fff"/>
-  <g class="pupila"><circle cx="126" cy="238" r="10" fill="#8a4b2a"/><circle cx="122" cy="233" r="3.5" fill="#fff"/></g>
-  <rect class="parpado" x="108" y="214" width="36" height="0" fill="#fbe3bb"/>
+  <ellipse cx="130" cy="252" rx="19" ry="23" fill="#fff"/>
+  <g class="pupila"><circle cx="130" cy="254" r="12" fill="#5b3418"/><circle cx="125" cy="247" r="4" fill="#fff"/></g>
+  <rect class="parpado" x="110" y="228" width="40" height="0" fill="#e8c39a"/>
  </g>
  <g>
-  <ellipse cx="194" cy="236" rx="17" ry="20" fill="#fff"/>
-  <g class="pupila"><circle cx="194" cy="238" r="10" fill="#8a4b2a"/><circle cx="190" cy="233" r="3.5" fill="#fff"/></g>
-  <rect class="parpado" x="176" y="214" width="36" height="0" fill="#fbe3bb"/>
+  <ellipse cx="210" cy="252" rx="19" ry="23" fill="#fff"/>
+  <g class="pupila"><circle cx="210" cy="254" r="12" fill="#5b3418"/><circle cx="205" cy="247" r="4" fill="#fff"/></g>
+  <rect class="parpado" x="190" y="228" width="40" height="0" fill="#e8c39a"/>
  </g>
- <path d="M153 252 Q160 246 167 252 Q160 259 153 252" fill="#5b8a8a"/>
- <ellipse id="boca" cx="160" cy="268" rx="10" ry="3" fill="#8a3b2e"/>
- <path d="M122 292 L198 292 L206 338 L114 338 Z" fill="#fff"/>
- <path d="M138 292 L146 292 L144 338 L132 338 Z" fill="#f7d154"/>
- <path d="M174 292 L182 292 L188 338 L176 338 Z" fill="#f7d154"/>
- <path d="M122 292 L134 292 L130 338 L116 338 Z" fill="#7fc4c4"/>
- <path d="M186 292 L198 292 L204 338 L190 338 Z" fill="#7fc4c4"/>
- <path d="M114 338 L206 338 L202 366 L166 366 L160 350 L154 366 L118 366 Z" fill="#f2a541"/>
- <ellipse cx="108" cy="322" rx="13" ry="24" fill="#f3d3a4" transform="rotate(14 108 322)"/>
- <ellipse cx="212" cy="322" rx="13" ry="24" fill="#f3d3a4" transform="rotate(-14 212 322)"/>
- <ellipse cx="138" cy="376" rx="17" ry="9" fill="#c99a5b"/>
- <ellipse cx="182" cy="376" rx="17" ry="9" fill="#c99a5b"/>
+ <ellipse cx="170" cy="272" rx="11" ry="8" fill="#4a90a4"/>
+ <path d="M170 280 L170 286" stroke="#b98a5a" stroke-width="3" stroke-linecap="round"/>
+ <ellipse id="boca" cx="170" cy="294" rx="11" ry="3" fill="#8a3b2e"/>
+ <path d="M132 316 L208 316 L216 356 L124 356 Z" fill="#fff"/>
+ <path d="M150 316 L159 316 L157 356 L146 356 Z" fill="#f7d154"/>
+ <path d="M181 316 L190 316 L194 356 L183 356 Z" fill="#f7d154"/>
+ <path d="M132 316 L144 316 L140 356 L126 356 Z" fill="#7fc4c4"/>
+ <path d="M196 316 L208 316 L214 356 L200 356 Z" fill="#7fc4c4"/>
+ <path d="M124 356 L216 356 L212 382 L178 382 L170 366 L162 382 L128 382 Z" fill="#f2a541"/>
+ <ellipse cx="116" cy="340" rx="14" ry="25" fill="#e8c39a" transform="rotate(16 116 340)"/>
+ <ellipse cx="224" cy="340" rx="14" ry="25" fill="#e8c39a" transform="rotate(-16 224 340)"/>
+ <ellipse cx="146" cy="390" rx="18" ry="9" fill="#b98a5a"/>
+ <ellipse cx="194" cy="390" rx="18" ry="9" fill="#b98a5a"/>
 </svg>
 </div>
 <div id="estado">Estoy apagado</div>
@@ -86,7 +94,7 @@ function cambiarVoz(){
  hablar('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
 setInterval(function(){
  var p=document.getElementsByClassName('parpado');
- for(var i=0;i<p.length;i++)p[i].setAttribute('height','44');
+ for(var i=0;i<p.length;i++)p[i].setAttribute('height','50');
  setTimeout(function(){for(var i=0;i<p.length;i++)p[i].setAttribute('height','0');},150);},3800);
 setInterval(function(){
  var x=-5+Math.floor(Math.random()*11),y=-4+Math.floor(Math.random()*9);
