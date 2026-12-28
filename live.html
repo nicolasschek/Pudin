@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pudin Live</title>
+<style>
+body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:center}
+#version{color:#555;font-size:14px;padding-top:10px}
+#estado{font-size:22px;color:#9f9;margin:12px}
+#texto{font-size:19px;padding:0 24px;line-height:1.4;min-height:80px;word-wrap:break-word}
+button{font-size:24px;padding:18px 36px;border-radius:40px;border:0;margin:8px;background:#3a3;color:#fff}
+button.apagado{background:#a33}
+</style></head><body>
+<div id="version">live v1</div>
+<svg viewBox="0 0 360 320" width="330" style="max-width:92vw;margin-top:2vh">
+ <path d="M92 214 Q86 74 180 68 Q274 74 268 214 Z" fill="#c93a4a" stroke="#5a1a22" stroke-width="5"/>
+ <path d="M146 118 L180 148 L214 118 L228 134 L196 164 L228 194 L214 210 L180 180 L146 210 L132 194 L164 164 L132 134 Z"
+  fill="#fff" stroke="#5a1a22" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M66 202 Q180 176 294 202 Q306 262 272 306 Q258 322 244 306 Q252 252 226 236 Q180 222 134 236 Q108 252 116 306 Q102 322 88 306 Q54 262 66 202 Z"
+  fill="#c93a4a" stroke="#5a1a22" stroke-width="5"/>
+ <ellipse cx="180" cy="282" rx="76" ry="60" fill="#e0aa6e" stroke="#5a3a1a" stroke-width="4"/>
+ <ellipse cx="122" cy="302" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
+ <ellipse cx="238" cy="302" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
+ <path d="M118 258 Q138 250 158 258" stroke="#5a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M202 258 Q222 250 242 258" stroke="#5a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <circle cx="138" cy="284" r="20" fill="#fff" stroke="#5a3a1a" stroke-width="4"/>
+ <circle cx="138" cy="285" r="10" fill="#222"/><circle cx="134" cy="281" r="3" fill="#fff"/>
+ <circle cx="222" cy="284" r="20" fill="#fff" stroke="#5a3a1a" stroke-width="4"/>
+ <circle cx="222" cy="285" r="10" fill="#222"/><circle cx="218" cy="281" r="3" fill="#fff"/>
+ <path d="M168 292 Q180 286 192 292 Q188 304 180 305 Q172 304 168 292 Z" fill="#3a5a9c" stroke="#22365e" stroke-width="3"/>
+ <ellipse id="boca" cx="180" cy="316" rx="11" ry="6" fill="#e85d75" stroke="#a33a4d" stroke-width="3"/>
+</svg>
+<div id="estado">Desconectado</div>
+<div id="texto">Toca Conectar y hablale normal, como una llamada. Podes interrumpirlo.</div>
+<button id="boton" class="apagado" onclick="alternar()">Conectar</button>
+<script>
+var clave=localStorage.getItem('gemini_key2');
+if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key2',clave);}
+var estado=document.getElementById('estado'),texto=document.getElementById('texto'),
+ boton=document.getElementById('boton'),boca=document.getElementById('boca');
+var ws=null,conectado=false,flujo=null,ctxAudio=null,procesador=null,fuente=null;
+var ctxSalida=null,proximoTiempo=0,fuentes=[],moverBoca=null;
+var transcripcionUsuario='',transcripcionPudin='';
+function aBase64(bytes){
+ var bin='',trozo=8192;
+ for(var i=0;i<bytes.length;i+=trozo)
+  bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+trozo));
+ return btoa(bin);}
+function deBase64(b64){
+ var bin=atob(b64),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return bytes;}
+function alternar(){if(conectado)desconectar();else conectar();}
+function conectar(){
+ estado.innerHTML='Conectando...';
+ ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+clave);
+ ws.onopen=function(){
+  var ahora=new Date();
+  var hoy=ahora.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  ws.send(JSON.stringify({setup:{
+   model:'models/gemini-3.8-live',
+   generationConfig:{
+    responseModalities:['AUDIO'],
+    speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Puck'}}}},
+   systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio con cara de Chopper. Hablas en espanol rioplatense, amigable y con humor leve, natural y directo, nada meloso. Respuestas cortas, de una o dos frases, salvo que te pidan mas. Hoy es '+hoy+' en Martinez, Buenos Aires, Argentina.'}]},
+   inputAudioTranscription:{},
+   outputAudioTranscription:{}
+  }}));
+ };
+ ws.onmessage=function(e){
+  var procesar=function(txt){
+   var msg;
+   try{msg=JSON.parse(txt);}catch(err){return;}
+   if(msg.setupComplete){
+    conectado=true;
+    boton.innerHTML='Desconectar';boton.className='';
+    estado.innerHTML='En vivo: te escucho';
+    texto.innerHTML='Decime algo.';
+    empezarMicrofono();
+    return;}
+   var sc=msg.serverContent;
+   if(!sc)return;
+   if(sc.interrupted){pararAudio();estado.innerHTML='En vivo: te escucho';}
+   if(sc.inputTranscription&&sc.inputTranscription.text){
+    transcripcionUsuario+=sc.inputTranscription.text;
+    texto.innerHTML='Vos: '+transcripcionUsuario;}
+   if(sc.outputTranscription&&sc.outputTranscription.text){
+    transcripcionPudin+=sc.outputTranscription.text;
+    texto.innerHTML='Pudin: '+transcripcionPudin;}
+   if(sc.modelTurn&&sc.modelTurn.parts){
+    for(var i=0;i<sc.modelTurn.parts.length;i++){
+     var parte=sc.modelTurn.parts[i];
+     if(parte.inlineData&&parte.inlineData.data)
+      reproducir(parte.inlineData.data);}}
+   if(sc.turnComplete){
+    transcripcionUsuario='';transcripcionPudin='';
+    estado.innerHTML='En vivo: te escucho';}
+  };
+  if(e.data instanceof Blob){
+   var lector=new FileReader();
+   lector.onload=function(){procesar(lector.result);};
+   lector.readAsText(e.data);
+  }else procesar(e.data);
+ };
+ ws.onerror=function(){estado.innerHTML='Error de conexion';};
+ ws.onclose=function(e){
+  if(conectado||estado.innerHTML=='Conectando...')
+   texto.innerHTML='Conexion cerrada (codigo '+e.code+'). '+(e.reason||'Puede ser cuota o modelo no disponible.');
+  limpiar();};
+}
+function empezarMicrofono(){
+ navigator.mediaDevices.getUserMedia({audio:{
+  echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+ .then(function(f){
+  flujo=f;
+  ctxAudio=new (window.AudioContext||window.webkitAudioContext)();
+  fuente=ctxAudio.createMediaStreamSource(flujo);
+  procesador=ctxAudio.createScriptProcessor(4096,1,1);
+  procesador.onaudioprocess=function(e){
+   if(!conectado||!ws||ws.readyState!=1)return;
+   var entrada=e.inputBuffer.getChannelData(0);
+   var proporcion=ctxAudio.sampleRate/16000;
+   var largo=Math.floor(entrada.length/proporcion);
+   var pcm=new Int16Array(largo);
+   for(var i=0;i<largo;i++){
+    var muestra=entrada[Math.floor(i*proporcion)];
+    muestra=Math.max(-1,Math.min(1,muestra));
+    pcm[i]=muestra<0?muestra*32768:muestra*32767;}
+   var bytes=new Uint8Array(pcm.buffer);
+   ws.send(JSON.stringify({realtimeInput:{audio:{
+    data:aBase64(bytes),mimeType:'audio/pcm;rate=16000'}}}));
+  };
+  fuente.connect(procesador);
+  procesador.connect(ctxAudio.destination);
+ },function(){
+  texto.innerHTML='No me diste permiso para el microfono.';
+  desconectar();});
+}
+function reproducir(b64){
+ if(!ctxSalida)ctxSalida=new (window.AudioContext||window.webkitAudioContext)({sampleRate:24000});
+ if(ctxSalida.state=='suspended')ctxSalida.resume();
+ var bytes=deBase64(b64);
+ var pcm=new Int16Array(bytes.buffer,0,Math.floor(bytes.length/2));
+ var buffer=ctxSalida.createBuffer(1,pcm.length,24000);
+ var canal=buffer.getChannelData(0);
+ for(var i=0;i<pcm.length;i++)canal[i]=pcm[i]/32768;
+ var fuenteAudio=ctxSalida.createBufferSource();
+ fuenteAudio.buffer=buffer;
+ fuenteAudio.connect(ctxSalida.destination);
+ var ahora=ctxSalida.currentTime;
+ if(proximoTiempo<ahora)proximoTiempo=ahora+0.05;
+ fuenteAudio.start(proximoTiempo);
+ proximoTiempo+=buffer.duration;
+ fuentes.push(fuenteAudio);
+ estado.innerHTML='Pudin hablando (podes interrumpir)';
+ if(!moverBoca){
+  var abierta=false;
+  moverBoca=setInterval(function(){
+   abierta=!abierta;
+   boca.setAttribute('ry',abierta?'12':'5');},180);}
+ fuenteAudio.onended=function(){
+  fuentes.splice(fuentes.indexOf(fuenteAudio),1);
+  if(fuentes.length==0&&moverBoca){
+   clearInterval(moverBoca);moverBoca=null;
+   boca.setAttribute('ry','6');}};
+}
+function pararAudio(){
+ for(var i=0;i<fuentes.length;i++){
+  try{fuentes[i].stop();}catch(e){}}
+ fuentes=[];proximoTiempo=0;
+ if(moverBoca){clearInterval(moverBoca);moverBoca=null;}
+ boca.setAttribute('ry','6');
+}
+function limpiar(){
+ conectado=false;
+ boton.innerHTML='Conectar';boton.className='apagado';
+ if(estado.innerHTML.indexOf('Error')<0)estado.innerHTML='Desconectado';
+ pararAudio();
+ if(procesador){procesador.disconnect();procesador=null;}
+ if(fuente){fuente.disconnect();fuente=null;}
+ if(flujo){var pistas=flujo.getTracks();
+  for(var i=0;i<pistas.length;i++)pistas[i].stop();flujo=null;}
+ if(ctxAudio){ctxAudio.close();ctxAudio=null;}
+}
+function desconectar(){
+ if(ws){try{ws.close();}catch(e){}ws=null;}
+ limpiar();
+ texto.innerHTML='Desconectado. La sesion Live consume cuota mientras esta abierta.';
+}
+</script></body></html>
