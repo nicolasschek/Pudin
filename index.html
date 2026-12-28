@@ -4,9 +4,12 @@
 <title>Pudin</title>
 <style>
 body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:center}
+body.noche{background:#0d0a14}
 #version{color:#555;font-size:14px;padding-top:10px}
-#escena{width:320px;margin:1vh auto 0;
+#escena{width:320px;margin:1vh auto 0;cursor:pointer;
  -webkit-animation:saltar 2.6s ease-in-out infinite;animation:saltar 2.6s ease-in-out infinite}
+body.noche #escena{-webkit-animation-duration:5s;animation-duration:5s}
+#escena.contento{-webkit-animation-duration:.7s;animation-duration:.7s}
 @-webkit-keyframes saltar{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-8px)}}
 @keyframes saltar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .pupila{transition:-webkit-transform .3s;transition:transform .3s}
@@ -15,10 +18,16 @@ body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:ce
 button{font-size:24px;padding:18px 34px;border-radius:40px;border:0;margin:6px;background:#3a3;color:#fff}
 button.apagado{background:#a33}
 .chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
+.rapido{font-size:16px;padding:10px 16px;background:#2a4a6a;color:#fff}
 </style></head><body>
-<div id="version">v22</div>
-<div id="escena">
+<div id="version">v26</div>
+<div id="escena" onclick="tocarPudin(event)">
 <svg viewBox="0 0 360 410" width="320">
+ <g id="paraguas" style="display:none">
+  <path d="M40 120 Q180 10 320 120 Q270 95 225 120 Q180 95 135 120 Q90 95 40 120 Z"
+   fill="#e85d75" stroke="#a33a4d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M180 58 L180 30" stroke="#7a4a21" stroke-width="6" stroke-linecap="round"/>
+ </g>
  <g stroke="#7a4a21" stroke-width="15" stroke-linecap="round" fill="none">
   <path d="M88 190 Q38 162 32 96"/><path d="M56 148 Q26 142 14 114"/><path d="M44 118 Q22 100 24 72"/>
   <path d="M272 190 Q322 162 328 96"/><path d="M304 148 Q334 142 346 114"/><path d="M316 118 Q338 100 336 72"/>
@@ -27,6 +36,7 @@ button.apagado{background:#a33}
   <path d="M88 190 Q38 162 32 96"/><path d="M56 148 Q26 142 14 114"/><path d="M44 118 Q22 100 24 72"/>
   <path d="M272 190 Q322 162 328 96"/><path d="M304 148 Q334 142 346 114"/><path d="M316 118 Q338 100 336 72"/>
  </g>
+ <g id="gorro" onclick="tocarZona(event,'gorro')">
  <path d="M62 216 Q56 58 180 50 Q304 58 298 216 Z"
   fill="#9fd3e8" stroke="#4a7a94" stroke-width="5" stroke-linejoin="round"/>
  <circle cx="102" cy="102" r="11" fill="#fff"/><circle cx="146" cy="78" r="11" fill="#fff"/>
@@ -37,14 +47,15 @@ button.apagado{background:#a33}
  <path d="M148 126 L212 182 M212 126 L148 182" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
  <path d="M56 202 Q180 172 304 202 Q310 234 268 242 Q180 222 92 242 Q50 234 56 202 Z"
   fill="#f49ac1" stroke="#c96a92" stroke-width="5" stroke-linejoin="round"/>
+ </g>
  <path d="M76 230 L90 300 L110 240 Z" fill="#9fd3e8" stroke="#4a7a94" stroke-width="4" stroke-linejoin="round"/>
  <path d="M284 230 L270 300 L250 240 Z" fill="#9fd3e8" stroke="#4a7a94" stroke-width="4" stroke-linejoin="round"/>
  <path d="M96 258 Q52 246 44 276 Q66 300 102 284 Z" fill="#e8c39a" stroke="#a97a4a" stroke-width="4"/>
  <path d="M264 258 Q308 246 316 276 Q294 300 258 284 Z" fill="#e8c39a" stroke="#a97a4a" stroke-width="4"/>
  <ellipse cx="180" cy="268" rx="80" ry="64" fill="#e8c39a" stroke="#a97a4a" stroke-width="4"/>
  <ellipse cx="180" cy="292" rx="50" ry="36" fill="#fbe8c8"/>
- <ellipse cx="118" cy="292" rx="16" ry="10" fill="#ffb3a0" opacity=".85"/>
- <ellipse cx="242" cy="292" rx="16" ry="10" fill="#ffb3a0" opacity=".85"/>
+ <ellipse class="mejilla" cx="118" cy="292" rx="16" ry="10" fill="#ffb3a0" opacity=".85"/>
+ <ellipse class="mejilla" cx="242" cy="292" rx="16" ry="10" fill="#ffb3a0" opacity=".85"/>
  <g>
   <ellipse cx="140" cy="266" rx="20" ry="25" fill="#fff" stroke="#7a4a21" stroke-width="3"/>
   <g class="pupila"><ellipse cx="140" cy="268" rx="12" ry="15" fill="#4a2a12"/><circle cx="135" cy="260" r="4.5" fill="#fff"/></g>
@@ -60,6 +71,12 @@ button.apagado{background:#a33}
  <ellipse cx="180" cy="288" rx="12" ry="9" fill="#4a90a4" stroke="#2f6272" stroke-width="3"/>
  <path d="M180 297 L180 303" stroke="#a97a4a" stroke-width="3" stroke-linecap="round"/>
  <ellipse id="boca" cx="180" cy="312" rx="12" ry="3" fill="#8a3b2e"/>
+ <g id="bufanda" style="display:none">
+  <path d="M116 324 Q180 344 244 324 L244 346 Q180 366 116 346 Z"
+   fill="#e85d75" stroke="#a33a4d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M222 342 L238 342 L234 386 L218 386 Z" fill="#e85d75" stroke="#a33a4d" stroke-width="4"/>
+ </g>
+ <g id="panza" onclick="tocarZona(event,'panza')">
  <path d="M140 332 L220 332 L228 368 L132 368 Z" fill="#fff" stroke="#a97a4a" stroke-width="4" stroke-linejoin="round"/>
  <path d="M158 332 L167 332 L165 368 L154 368 Z" fill="#f7d154"/>
  <path d="M193 332 L202 332 L206 368 L195 368 Z" fill="#f7d154"/>
@@ -67,6 +84,7 @@ button.apagado{background:#a33}
  <path d="M208 332 L220 332 L226 368 L212 368 Z" fill="#7fc4c4"/>
  <path d="M132 368 L228 368 L224 394 L188 394 L180 378 L172 394 L136 394 Z"
   fill="#f2a541" stroke="#b96f1e" stroke-width="4" stroke-linejoin="round"/>
+ </g>
  <ellipse cx="122" cy="354" rx="15" ry="26" fill="#e8c39a" stroke="#a97a4a" stroke-width="4" transform="rotate(16 122 354)"/>
  <ellipse cx="238" cy="354" rx="15" ry="26" fill="#e8c39a" stroke="#a97a4a" stroke-width="4" transform="rotate(-16 238 354)"/>
  <ellipse cx="154" cy="402" rx="19" ry="9" fill="#b98a5a"/>
@@ -76,7 +94,13 @@ button.apagado{background:#a33}
 <div id="estado">Estoy apagado</div>
 <div id="texto"></div>
 <button id="boton" class="apagado" onclick="alternar()">OFF</button><br>
+<button class="rapido" onclick="rapido('clima')">Clima</button>
+<button class="rapido" onclick="rapido('noticias')">Noticias</button>
+<button class="rapido" onclick="rapido('chiste')">Chiste</button>
+<button class="rapido" onclick="rapido('resumen')">Resumen</button><br>
 <button class="chico" id="botonVoz" onclick="cambiarVoz()">Voz: Leda</button>
+<button class="chico" id="botonTono" onclick="cambiarTono()">Tono: Agudo</button>
+<button class="chico" id="botonMic" onclick="cambiarMic()">Micrófono: Al tocar</button><br>
 <button class="chico" onclick="localStorage.removeItem('pudin_historia');texto.innerHTML='Memoria borrada';">Borrar memoria</button>
 <button class="chico" onclick="localStorage.removeItem('gemini_key2');location.reload();">Cambiar clave</button>
 <script>
@@ -84,24 +108,91 @@ var clave=localStorage.getItem('gemini_key2');
 if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key2',clave);}
 var estado=document.getElementById('estado'),texto=document.getElementById('texto'),
  boton=document.getElementById('boton'),boca=document.getElementById('boca'),
- botonVoz=document.getElementById('botonVoz');
+ botonVoz=document.getElementById('botonVoz'),botonTono=document.getElementById('botonTono'),
+ botonMic=document.getElementById('botonMic'),escena=document.getElementById('escena');
 var voces=['Leda','Achernar','Laomedeia','Zephyr','Aoede','Autonoe','Callirrhoe','Despina','Erinome','Sulafat','Vindemiatrix','Sadachbia'];
 var indiceVoz=parseInt(localStorage.getItem('pudin_voz')||'0',10);
 if(isNaN(indiceVoz)||indiceVoz<0||indiceVoz>=voces.length)indiceVoz=0;
 var VOZ=voces[indiceVoz];botonVoz.innerHTML='Voz: '+VOZ;
-var activo=false,ocupado=false,rec=null,historia=[];
+var tonos=[1,1.2,1.4],nombresTono=['Normal','Agudo','Muy agudo'];
+var indiceTono=parseInt(localStorage.getItem('pudin_tono')||'1',10);
+if(isNaN(indiceTono)||indiceTono<0||indiceTono>2)indiceTono=1;
+botonTono.innerHTML='Tono: '+nombresTono[indiceTono];
+var micSiempre=localStorage.getItem('pudin_mic')=='siempre';
+botonMic.innerHTML='Micrófono: '+(micSiempre?'Siempre':'Al tocar');
+var activo=false,ocupado=false,rec=null,historia=[],perfil={},bloqueoPantalla=null;
 var escuchando=false,temporizador=null;
 try{historia=JSON.parse(localStorage.getItem('pudin_historia')||'[]');}catch(e){historia=[];}
+try{perfil=JSON.parse(localStorage.getItem('pudin_perfil')||'{}');}catch(e){perfil={};}
 function guardar(){historia=historia.slice(-20);localStorage.setItem('pudin_historia',JSON.stringify(historia));}
+function esNoche(){var h=new Date().getHours();return h>=23||h<7;}
+function aplicarNoche(){document.body.className=esNoche()?'noche':'';}
+aplicarNoche();setInterval(aplicarNoche,60000);
+setInterval(function(){
+ if(!activo&&!ocupado){
+  var a=new Date();
+  estado.innerHTML=a.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+
+   ' - '+a.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});}
+},1000);
+function expresion(tipo){
+ escena.className=tipo=='contento'?'contento':'';
+ var m=document.getElementsByClassName('mejilla');
+ for(var i=0;i<m.length;i++){
+   m[i].setAttribute('rx',tipo=='avergonzado'?'24':'16');
+   m[i].setAttribute('opacity',tipo=='avergonzado'?'1':'.85');}
+ if(tipo=='sorprendido')boca.setAttribute('ry','13');
+ setTimeout(function(){escena.className='';},4000);}
+function ropaSegun(t){
+ t=t.toLowerCase();
+ document.getElementById('paraguas').style.display=
+  (t.indexOf('lluv')>=0||t.indexOf('paraguas')>=0)?'':'none';
+ document.getElementById('bufanda').style.display=
+  (t.indexOf('frío')>=0||t.indexOf('frio')>=0||t.indexOf('bufanda')>=0)?'':'none';}
+function reaccionar(t){
+ var s=t.toLowerCase();
+ if(s.indexOf('jaja')>=0||s.indexOf('feliz')>=0||s.indexOf('genial')>=0)expresion('contento');
+ else if(s.indexOf('vergüenza')>=0||s.indexOf('verguenza')>=0||s.indexOf('gracias')>=0)expresion('avergonzado');
+ else if(s.indexOf('increíble')>=0||s.indexOf('increible')>=0||s.indexOf('wow')>=0)expresion('sorprendido');
+ ropaSegun(t);}
+function decir(t){texto.innerHTML=t;ocupado=true;detenerMicrofono();reaccionar(t);hablar(t);}
+function tocarPudin(e){
+ if(!activo){texto.innerHTML='Estoy apagado, tocá ON para despertarme.';return;}
+ if(ocupado||escuchando)return;
+ escuchar();}
+function tocarZona(e,zona){
+ e.stopPropagation();
+ if(!activo||ocupado)return;
+ var frases=zona=='gorro'?
+  ['Ese es mi gorro favorito, no me lo saques.','Jaja, me haces cosquillas en el gorro.','Te gusta mi gorro? A mi me encanta.']:
+  ['Jaja, cosquillas no.','Tengo la panza llena de algodon de azucar.','Eso me da risa, para.'];
+ decir(frases[Math.floor(Math.random()*frases.length)]);}
+function rapido(tipo){
+ if(ocupado)return;
+ if(!activo)alternar();
+ if(tipo=='clima')preguntar('Como esta el clima hoy en Martinez y como va a estar manana?');
+ if(tipo=='noticias')preguntar('Contame las noticias mas importantes de hoy en Argentina, en tres frases.');
+ if(tipo=='chiste')preguntar('Contame un chiste corto y tierno.');
+ if(tipo=='resumen')preguntar('Dame el resumen de la manana: fecha, clima en Martinez, una noticia importante de hoy y un dato curioso.');}
+function cambiarMic(){
+ micSiempre=!micSiempre;
+ localStorage.setItem('pudin_mic',micSiempre?'siempre':'tocar');
+ botonMic.innerHTML='Micrófono: '+(micSiempre?'Siempre':'Al tocar');
+ if(activo&&!ocupado){
+  if(micSiempre)escuchar();
+  else{detenerMicrofono();estado.innerHTML='Tocame para hablar';}}}
 function cambiarVoz(){
  indiceVoz=(indiceVoz+1)%voces.length;VOZ=voces[indiceVoz];
  localStorage.setItem('pudin_voz',indiceVoz);botonVoz.innerHTML='Voz: '+VOZ;
- ocupado=true;detenerMicrofono();
- hablar('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
+ decir('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
+function cambiarTono(){
+ indiceTono=(indiceTono+1)%3;
+ localStorage.setItem('pudin_tono',indiceTono);
+ botonTono.innerHTML='Tono: '+nombresTono[indiceTono];
+ decir('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
 setInterval(function(){
  var p=document.getElementsByClassName('parpado');
- for(var i=0;i<p.length;i++)p[i].setAttribute('height','54');
- setTimeout(function(){for(var i=0;i<p.length;i++)p[i].setAttribute('height','0');},150);},3800);
+ for(var i=0;i<p.length;i++)p[i].setAttribute('height',esNoche()?'34':'54');
+ setTimeout(function(){for(var i=0;i<p.length;i++)p[i].setAttribute('height',esNoche()?'20':'0');},150);},3800);
 setInterval(function(){
  var x=-5+Math.floor(Math.random()*11),y=-4+Math.floor(Math.random()*9);
  var pup=document.getElementsByClassName('pupila');
@@ -109,11 +200,15 @@ setInterval(function(){
    pup[i].style.webkitTransform='translate('+x+'px,'+y+'px)';
    pup[i].style.transform='translate('+x+'px,'+y+'px)';}},2600);
 function fin(){ocupado=false;boca.setAttribute('ry','3');
- if(activo){estado.innerHTML='Escuchando...';programarEscucha(800);}
+ if(activo){
+  if(micSiempre){estado.innerHTML='Escuchando...';programarEscucha(800);}
+  else estado.innerHTML='Tocame para hablar';}
  else estado.innerHTML='Estoy apagado';}
 function hablarLocal(t){
  estado.innerHTML='Hablando con voz de la tablet';
- var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';u.pitch=1.15;
+ var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';
+ u.pitch=1+(tonos[indiceTono]-1)*1.5;u.rate=tonos[indiceTono];
+ u.volume=esNoche()?0.6:1;
  var vs=speechSynthesis.getVoices();
  for(var i=0;i<vs.length;i++){if(vs[i].lang.indexOf('es')==0){u.voice=vs[i];break;}}
  u.onend=fin;speechSynthesis.speak(u);}
@@ -141,6 +236,9 @@ function hablar(t){
      var r=JSON.parse(xhr.responseText);
      var parte=r.candidates[0].content.parts[0].inlineData;
      var a=new Audio(hacerWav(parte.data));
+     a.playbackRate=tonos[indiceTono];
+     a.preservesPitch=false;a.webkitPreservesPitch=false;
+     a.volume=esNoche()?0.6:1;
      estado.innerHTML='Hablando con '+VOZ;
      var abierta=false;
      var mover=setInterval(function(){abierta=!abierta;boca.setAttribute('ry',abierta?'11':'3');},200);
@@ -151,73 +249,44 @@ function hablar(t){
    }catch(e){hablarLocal(t);}
  }};
  xhr.onerror=function(){hablarLocal(t);};
- var estilo='Deci lo siguiente con voz de nene chiquito, aguda, tierna, alegre y un poco timida, en espanol rioplatense: ';
- var datos={contents:[{parts:[{text:estilo+t}]}],
+ var datos={contents:[{parts:[{text:t}]}],
   generationConfig:{responseModalities:['AUDIO'],
    speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOZ}}}}};
  xhr.send(JSON.stringify(datos));}
-function necesitaBusqueda(t){
- t=t.toLowerCase();
- var claves=['clima','tiempo','lluvia','temperatura','noticia','hoy','manana','mañana','ayer',
-  'dolar','dólar','precio','partido','resultado','quien gano','quién ganó','busca','buscá','internet','actual'];
- for(var i=0;i<claves.length;i++)if(t.indexOf(claves[i])>=0)return true;
+function comandoLocal(t){
+ var s=t.toLowerCase(),a=new Date(),m;
+ if(s.indexOf('qué hora')>=0||s.indexOf('que hora')>=0){
+  decir('Son las '+a.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'.');return true;}
+ if(s.indexOf('qué día')>=0||s.indexOf('que dia')>=0||s.indexOf('qué fecha')>=0){
+  decir('Hoy es '+a.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})+'.');return true;}
+ m=s.match(/me llamo ([a-záéíóúñ]+)/);
+ if(m){perfil.nombre=m[1];localStorage.setItem('pudin_perfil',JSON.stringify(perfil));
+  decir('Mucho gusto, '+m[1]+'. Lo guardo para siempre.');return true;}
+ m=s.match(/mi equipo es (?:el |la )?([a-záéíóúñ ]+)/);
+ if(m){perfil.equipo=m[1].trim();localStorage.setItem('pudin_perfil',JSON.stringify(perfil));
+  decir('Listo, tu equipo es '+perfil.equipo+'. Ahora yo tambien lo aliento.');return true;}
+ m=s.match(/mi comida favorita es (?:el |la )?([a-záéíóúñ ]+)/);
+ if(m){perfil.comida=m[1].trim();localStorage.setItem('pudin_perfil',JSON.stringify(perfil));
+  decir('Que rico, '+perfil.comida+'. Lo guardo.');return true;}
+ m=s.match(/(?:avisame|recordame|despertame) en (\d+) (segundos?|minutos?|horas?)/);
+ if(m){
+  var cant=parseInt(m[1],10),ms=cant*1000;
+  if(m[2].indexOf('minuto')==0)ms=cant*60000;
+  if(m[2].indexOf('hora')==0)ms=cant*3600000;
+  setTimeout(function(){decir('Ding ding. Pasaron '+cant+' '+m[2]+', como me pediste.');},ms);
+  decir('Listo, te aviso en '+cant+' '+m[2]+'.');return true;}
+ m=s.match(/(?:avisame|recordame|despertame) a las (\d{1,2})(?::(\d{2}))?/);
+ if(m){
+  var destino=new Date();destino.setHours(parseInt(m[1],10),parseInt(m[2]||'0',10),0,0);
+  if(destino<=a)destino.setDate(destino.getDate()+1);
+  setTimeout(function(){decir('Ding ding. Ya es la hora que me pediste.');},destino-a);
+  decir('Listo, te aviso a las '+m[1]+':'+(m[2]||'00')+'.');return true;}
+ if(s.indexOf('cuánto es')>=0||s.indexOf('cuanto es')>=0){
+  var expr=s.replace(/cuánto es|cuanto es/g,'').replace(/más|mas/g,'+')
+   .replace(/menos/g,'-').replace(/por/g,'*').replace(/dividido/g,'/')
+   .replace(/[^0-9+\-*\/(). ]/g,'').trim();
+  if(expr&&/^[0-9+\-*\/(). ]+$/.test(expr)){
+   try{var res=Function('return ('+expr+')')();
+    decir('Eso da '+res+'.');return true;}catch(e){}}}
  return false;}
-function preguntar(pregunta){preguntarCon(pregunta,necesitaBusqueda(pregunta),true);}
-function preguntarCon(pregunta,buscar,puedeReintentar){
- ocupado=true;detenerMicrofono();
- estado.innerHTML=buscar?'Buscando...':'Pensando...';
- if(puedeReintentar)historia.push({role:'user',parts:[{text:pregunta}]});
- var xhr=new XMLHttpRequest();
- xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',true);
- xhr.setRequestHeader('Content-Type','application/json');
- xhr.setRequestHeader('x-goog-api-key',clave);
- xhr.onreadystatechange=function(){if(xhr.readyState==4){
-   if(xhr.status==429&&buscar&&puedeReintentar){preguntarCon(pregunta,false,false);return;}
-   try{var r=JSON.parse(xhr.responseText);
-   var resp='',partes=r.candidates[0].content.parts;
-   for(var i=0;i<partes.length;i++)if(partes[i].text)resp+=partes[i].text;
-   historia.push({role:'model',parts:[{text:resp}]});guardar();
-   texto.innerHTML=resp;hablar(resp);}
-   catch(e){
-     if(xhr.status==429){texto.innerHTML='Me quede sin cuota gratis por un rato. Probame de nuevo en unos minutos.';hablarLocal(texto.innerHTML);}
-     else{texto.innerHTML='Error '+xhr.status+': '+xhr.responseText.substring(0,200);fin();}}
- }};
- var hoy=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- var datos={
-  systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio simpatico, tierno y un poco gracioso, con cara de Chopper. Hablas en espanol rioplatense, en maximo 3 frases cortas, sin markdown ni emojis. Recordas la conversacion anterior. Hoy es '+hoy+'. El usuario vive en Martinez, Buenos Aires, Argentina. Nunca leas enlaces en voz alta.'}]},
-  contents:historia};
- if(buscar)datos.tools=[{google_search:{}}];
- xhr.send(JSON.stringify(datos));}
-function detenerMicrofono(){
- if(temporizador){clearTimeout(temporizador);temporizador=null;}
- escuchando=false;
- if(rec){var r=rec;rec=null;r.onresult=null;r.onerror=null;r.onend=null;
-   try{r.stop();}catch(e){}}}
-function programarEscucha(espera){
- if(temporizador||escuchando)return;
- temporizador=setTimeout(function(){temporizador=null;escuchar();},espera);}
-function escuchar(){
- if(!activo||ocupado||escuchando)return;
- var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
- rec=new Rec();rec.lang='es-AR';rec.continuous=false;
- escuchando=true;estado.innerHTML='Escuchando...';
- rec.onresult=function(e){
-   escuchando=false;
-   var t=e.results[0][0].transcript;
-   texto.innerHTML='Vos: '+t;preguntar(t);};
- rec.onerror=function(e){
-   escuchando=false;
-   if(activo&&!ocupado)programarEscucha(1800);};
- rec.onend=function(){
-   escuchando=false;
-   if(activo&&!ocupado)programarEscucha(1800);};
- try{rec.start();}
- catch(e){escuchando=false;programarEscucha(1800);}}
-function alternar(){
- activo=!activo;
- if(activo){boton.innerHTML='ON';boton.className='';
-   texto.innerHTML='Hola, soy Pudin. Te escucho.';escuchar();}
- else{boton.innerHTML='OFF';boton.className='apagado';
-   estado.innerHTML='Estoy apagado';
-   detenerMicrofono();speechSynthesis.cancel();}}
-</script></body></html>
+function
