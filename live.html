@@ -9,8 +9,9 @@ body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:ce
 #texto{font-size:19px;padding:0 24px;line-height:1.4;min-height:80px;word-wrap:break-word}
 button{font-size:24px;padding:18px 36px;border-radius:40px;border:0;margin:8px;background:#3a3;color:#fff}
 button.apagado{background:#a33}
+.chico{font-size:16px;padding:10px 18px;background:#333;color:#ccc}
 </style></head><body>
-<div id="version">live v1</div>
+<div id="version">live v2</div>
 <svg viewBox="0 0 360 320" width="330" style="max-width:92vw;margin-top:2vh">
  <path d="M92 214 Q86 74 180 68 Q274 74 268 214 Z" fill="#c93a4a" stroke="#5a1a22" stroke-width="5"/>
  <path d="M146 118 L180 148 L214 118 L228 134 L196 164 L228 194 L214 210 L180 180 L146 210 L132 194 L164 164 L132 134 Z"
@@ -31,12 +32,18 @@ button.apagado{background:#a33}
 </svg>
 <div id="estado">Desconectado</div>
 <div id="texto">Toca Conectar y hablale normal, como una llamada. Podes interrumpirlo.</div>
-<button id="boton" class="apagado" onclick="alternar()">Conectar</button>
+<button id="boton" class="apagado" onclick="alternar()">Conectar</button><br>
+<button class="chico" id="botonVoz" onclick="cambiarVoz()">Voz: Puck</button>
 <script>
 var clave=localStorage.getItem('gemini_key2');
 if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key2',clave);}
 var estado=document.getElementById('estado'),texto=document.getElementById('texto'),
- boton=document.getElementById('boton'),boca=document.getElementById('boca');
+ boton=document.getElementById('boton'),boca=document.getElementById('boca'),
+ botonVoz=document.getElementById('botonVoz');
+var voces=['Puck','Fenrir','Orus','Achird','Zubenelgenubi','Sadaltager'];
+var indiceVoz=parseInt(localStorage.getItem('pudin_voz_live')||'0',10);
+if(isNaN(indiceVoz)||indiceVoz<0||indiceVoz>=voces.length)indiceVoz=0;
+botonVoz.innerHTML='Voz: '+voces[indiceVoz];
 var ws=null,conectado=false,flujo=null,ctxAudio=null,procesador=null,fuente=null;
 var ctxSalida=null,proximoTiempo=0,fuentes=[],moverBoca=null;
 var transcripcionUsuario='',transcripcionPudin='';
@@ -50,20 +57,31 @@ function deBase64(b64){
  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
  return bytes;}
 function alternar(){if(conectado)desconectar();else conectar();}
+function cambiarVoz(){
+ indiceVoz=(indiceVoz+1)%voces.length;
+ localStorage.setItem('pudin_voz_live',indiceVoz);
+ botonVoz.innerHTML='Voz: '+voces[indiceVoz];
+ if(conectado){
+  texto.innerHTML='Cambiando a la voz '+voces[indiceVoz]+'...';
+  desconectar();
+  setTimeout(conectar,700);}
+ else texto.innerHTML='Voz elegida: '+voces[indiceVoz]+'. Conecta para escucharla.';}
 function conectar(){
  estado.innerHTML='Conectando...';
  ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+clave);
  ws.onopen=function(){
   var ahora=new Date();
   var hoy=ahora.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var hora=ahora.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
   ws.send(JSON.stringify({setup:{
    model:'models/gemini-3.8-live',
    generationConfig:{
     responseModalities:['AUDIO'],
-    speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Puck'}}}},
-   systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio con cara de Chopper. Hablas en espanol rioplatense, amigable y con humor leve, natural y directo, nada meloso. Respuestas cortas, de una o dos frases, salvo que te pidan mas. Hoy es '+hoy+' en Martinez, Buenos Aires, Argentina.'}]},
+    speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voces[indiceVoz]}}}},
+   systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio con cara de Chopper. Hablas en espanol rioplatense, amigable y con humor leve, natural y directo, nada meloso. Respuestas cortas, de una o dos frases, salvo que te pidan mas. Hoy es '+hoy+', son las '+hora+', en Martinez, Buenos Aires, Argentina. Para clima, noticias, resultados deportivos o cualquier dato actual, usa tu herramienta de busqueda antes de responder, no digas que no podes.'}]},
    inputAudioTranscription:{},
-   outputAudioTranscription:{}
+   outputAudioTranscription:{},
+   tools:[{googleSearch:{}}]
   }}));
  };
  ws.onmessage=function(e){
@@ -127,7 +145,7 @@ function empezarMicrofono(){
     pcm[i]=muestra<0?muestra*32768:muestra*32767;}
    var bytes=new Uint8Array(pcm.buffer);
    ws.send(JSON.stringify({realtimeInput:{audio:{
-    data:aBase64(bytes),mimeType:'audio/pcm;rate=16000'}}}));
+    data : aBase64(bytes), mimeType : 'audio/pcm;rate=16000'}}}));
   };
   fuente.connect(procesador);
   procesador.connect(ctxAudio.destination);
