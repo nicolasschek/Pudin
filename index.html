@@ -27,16 +27,18 @@ function hablar(t){estado.innerHTML='Hablando';ojos.innerHTML='^ ^';
 function preguntar(pregunta){
  estado.innerHTML='Pensando...';ojos.innerHTML='● ○';
  var xhr=new XMLHttpRequest();
- xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent',true);
+ xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',true);
  xhr.setRequestHeader('Content-Type','application/json');
- xhr.setRequestHeader('x-goog-api-key',clave);
+ xhr.setRequestHeader('Authorization','Bearer '+clave);
  xhr.onreadystatechange=function(){if(xhr.readyState==4){
    try{var r=JSON.parse(xhr.responseText);
-   var resp=r.candidates[0].content.parts[0].text;
+   var resp=r.choices[0].message.content;
    texto.innerHTML=resp;hablar(resp);}
    catch(e){texto.innerHTML='Error: '+xhr.responseText;estado.innerHTML='Algo fallo';}
  }};
- var datos={contents:[{parts:[{text:'Sos Pudin, un asistente de escritorio simpatico, breve y en espanol rioplatense. Responde en maximo 3 frases cortas, sin markdown. Usuario: '+pregunta}]}]};
+ var datos={model:'gemini-3.5-flash-lite',messages:[
+  {role:'system',content:'Sos Pudin, un asistente de escritorio simpatico, breve y en espanol rioplatense. Responde en maximo 3 frases cortas, sin markdown.'},
+  {role:'user',content:pregunta}]};
  xhr.send(JSON.stringify(datos));}
 function escuchar(){
  var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
