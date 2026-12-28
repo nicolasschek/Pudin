@@ -11,7 +11,7 @@ button{font-size:24px;padding:18px 36px;border-radius:40px;border:0;margin:8px;b
 button.apagado{background:#a33}
 .chico{font-size:16px;padding:10px 18px;background:#333;color:#ccc}
 </style></head><body>
-<div id="version">live v2</div>
+<div id="version">live v3</div>
 <svg viewBox="0 0 360 320" width="330" style="max-width:92vw;margin-top:2vh">
  <path d="M92 214 Q86 74 180 68 Q274 74 268 214 Z" fill="#c93a4a" stroke="#5a1a22" stroke-width="5"/>
  <path d="M146 118 L180 148 L214 118 L228 134 L196 164 L228 194 L214 210 L180 180 L146 210 L132 194 L164 164 L132 134 Z"
@@ -66,7 +66,48 @@ function cambiarVoz(){
   desconectar();
   setTimeout(conectar,700);}
  else texto.innerHTML='Voz elegida: '+voces[indiceVoz]+'. Conecta para escucharla.';}
+function describirClima(codigo){
+ if(codigo==0)return 'despejado';
+ if(codigo==1||codigo==2)return 'parcialmente nublado';
+ if(codigo==3)return 'nublado';
+ if(codigo==45||codigo==48)return 'con niebla';
+ if(codigo>=51&&codigo<=57)return 'con llovizna';
+ if(codigo>=61&&codigo<=67)return 'con lluvia';
+ if(codigo>=80&&codigo<=82)return 'con chaparrones';
+ if(codigo>=95)return 'con tormenta';
+ return 'variable';}
+function obtenerClima(callback){
+ var url='https://api.open-meteo.com/v1/forecast?latitude=-34.497&longitude=-58.508'
+  +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m'
+  +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code'
+  +'&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=2';
+ var xhr=new XMLHttpRequest();
+ xhr.open('GET',url,true);
+ xhr.timeout=6000;
+ xhr.onreadystatechange=function(){
+  if(xhr.readyState!=4)return;
+  if(xhr.status!=200){callback('');return;}
+  try{
+   var d=JSON.parse(xhr.responseText);
+   var c=d.current,di=d.daily;
+   var txt='Clima actual en Martinez: '+Math.round(c.temperature_2m)+' grados, '
+    +'sensacion termica '+Math.round(c.apparent_temperature)+', '
+    +describirClima(c.weather_code)+', humedad '+c.relative_humidity_2m+' por ciento, '
+    +'viento '+Math.round(c.wind_speed_10m)+' kilometros por hora. '
+    +'Hoy maxima '+Math.round(di.temperature_2m_max[0])+', minima '+Math.round(di.temperature_2m_min[0])
+    +', probabilidad de lluvia '+di.precipitation_probability_max[0]+' por ciento. '
+    +'Manana '+describirClima(di.weather_code[1])+', maxima '+Math.round(di.temperature_2m_max[1])
+    +', minima '+Math.round(di.temperature_2m_min[1])
+    +', probabilidad de lluvia '+di.precipitation_probability_max[1]+' por ciento.';
+   callback(txt);
+  }catch(e){callback('');}};
+ xhr.onerror=function(){callback('');};
+ xhr.ontimeout=function(){callback('');};
+ xhr.send();}
 function conectar(){
+ estado.innerHTML='Buscando el clima...';
+ obtenerClima(function(clima){abrirConexion(clima);});}
+function abrirConexion(clima){
  estado.innerHTML='Conectando...';
  ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+clave);
  ws.onopen=function(){
@@ -78,10 +119,9 @@ function conectar(){
    generationConfig:{
     responseModalities:['AUDIO'],
     speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voces[indiceVoz]}}}},
-   systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio con cara de Chopper. Hablas en espanol rioplatense, amigable y con humor leve, natural y directo, nada meloso. Respuestas cortas, de una o dos frases, salvo que te pidan mas. Hoy es '+hoy+', son las '+hora+', en Martinez, Buenos Aires, Argentina. Para clima, noticias, resultados deportivos o cualquier dato actual, usa tu herramienta de busqueda antes de responder, no digas que no podes.'}]},
+   systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio con cara de Chopper. Hablas en espanol rioplatense, amigable y con humor leve, natural y directo, nada meloso. Respuestas cortas, de una o dos frases, salvo que te pidan mas. Hoy es '+hoy+', son las '+hora+', en Martinez, Buenos Aires, Argentina. '+clima+' Si te preguntan el clima usa esos datos, son reales y actuales. No tenes acceso a noticias ni resultados en vivo, si te piden eso decilo simple y segui la charla.'}]},
    inputAudioTranscription:{},
-   outputAudioTranscription:{},
-   tools:[{googleSearch:{}}]
+   outputAudioTranscription:{}
   }}));
  };
  ws.onmessage=function(e){
