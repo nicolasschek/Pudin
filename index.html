@@ -17,7 +17,7 @@ button.apagado{background:#a33}
 #video{width:130px;border-radius:14px;border:3px solid #444;margin-top:6px;
  -webkit-transform:scaleX(-1);transform:scaleX(-1);display:none}
 </style></head><body>
-<div id="version">v33</div>
+<div id="version">v34</div>
 <div id="escena">
 <svg viewBox="0 35 360 320" width="370" style="max-width:96vw">
  <g id="paraguas" style="display:none">
@@ -390,11 +390,12 @@ function programarEscucha(espera){
 function escuchar(){
  if(!activo||ocupado||escuchando)return;
  var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
- rec=new Rec();rec.lang='es-AR';rec.continuous=false;
+ rec=new Rec();rec.lang='es-AR';rec.continuous=true;rec.interimResults=false;
  escuchando=true;estado.innerHTML='Escuchando';
  rec.onresult=function(e){
-   escuchando=false;
-   var t=e.results[0][0].transcript;
+   if(ocupado)return;
+   var t=e.results[e.results.length-1][0].transcript;
+   if(!t||t.trim().length<2)return;
    texto.innerHTML='Vos: '+t;preguntar(t);};
  rec.onerror=function(e){
    escuchando=false;
