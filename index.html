@@ -11,7 +11,7 @@ body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:cente
 button{font-size:22px;padding:16px 28px;border-radius:30px;border:0;margin:6px}
 #chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 </style></head><body>
-<div id="version">v9</div>
+<div id="version">v10</div>
 <div id="ojos">● ●</div>
 <div id="estado">Tocame para hablar</div>
 <div id="texto"></div><br>
@@ -30,9 +30,12 @@ function hablarLocal(t){
  var voces=speechSynthesis.getVoices();
  for(var i=0;i<voces.length;i++){if(voces[i].lang.indexOf('es')==0){u.voice=voces[i];break;}}
  u.onend=fin;speechSynthesis.speak(u);}
-function pcmAWav(b64){
- var bin=atob(b64),n=bin.length,pcm=new Uint8Array(n);
- for(var i=0;i<n;i++)pcm[i]=bin.charCodeAt(i);
+function hacerWav(b64){
+ var bin=atob(b64),n=bin.length,bytes=new Uint8Array(n);
+ for(var i=0;i<n;i++)bytes[i]=bin.charCodeAt(i);
+ if(bin.substring(0,4)=='RIFF'){
+   return URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
+ }
  var buffer=new ArrayBuffer(44+n),v=new DataView(buffer);
  function txt(off,s){for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i));}
  txt(0,'RIFF');v.setUint32(4,36+n,true);txt(8,'WAVE');txt(12,'fmt ');
@@ -40,7 +43,7 @@ function pcmAWav(b64){
  v.setUint32(24,24000,true);v.setUint32(28,48000,true);
  v.setUint16(32,2,true);v.setUint16(34,16,true);
  txt(36,'data');v.setUint32(40,n,true);
- new Uint8Array(buffer,44).set(pcm);
+ new Uint8Array(buffer,44).set(bytes);
  return URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));}
 function hablar(t){
  estado.innerHTML='Preparando voz...';
@@ -52,14 +55,13 @@ function hablar(t){
    try{
      var r=JSON.parse(xhr.responseText);
      var parte=r.candidates[0].content.parts[0].inlineData;
-     var url=(parte.mimeType.indexOf('wav')>=0)?('data:audio/wav;base64,'+parte.data):pcmAWav(parte.data);
-     var a=new Audio(url);
+     var a=new Audio(hacerWav(parte.data));
      estado.innerHTML='Hablando con Leda';
      var boca=setInterval(function(){ojos.innerHTML=(ojos.innerHTML=='^ ^')?'^ o':'^ ^';},220);
      a.onended=function(){clearInterval(boca);fin();};
-     a.onerror=function(){clearInterval(boca);texto.innerHTML+=' [No pude reproducir: '+parte.mimeType+']';hablarLocal(t);};
+     a.onerror=function(){clearInterval(boca);texto.innerHTML+=' [Sigue sin reproducir: '+parte.mimeType+']';hablarLocal(t);};
      var promesa=a.play();
-     if(promesa&&promesa.catch)promesa.catch(function(){clearInterval(boca);texto.innerHTML+=' [El navegador bloqueo el audio]';hablarLocal(t);});
+     if(promesa&&promesa.catch)promesa.catch(function(){clearInterval(boca);texto.innerHTML+=' [Audio bloqueado]';hablarLocal(t);});
    }catch(e){texto.innerHTML+=' [Voz IA fallo: '+xhr.responseText.substring(0,300)+']';hablarLocal(t);}
  }};
  xhr.onerror=function(){texto.innerHTML+=' [Voz IA: error de conexion]';hablarLocal(t);};
