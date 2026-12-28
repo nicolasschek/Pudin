@@ -20,9 +20,18 @@ var clave=localStorage.getItem('gemini_key2');
 if(!clave){clave=prompt('Pega tu clave de Gemini');if(clave)clave=clave.replace(/\s/g,'');localStorage.setItem('gemini_key2',clave);}
 var ojos=document.getElementById('ojos'),estado=document.getElementById('estado'),texto=document.getElementById('texto');
 setInterval(function(){ojos.innerHTML='- -';setTimeout(function(){ojos.innerHTML='● ●';},180);},4000);
-function hablar(t){estado.innerHTML='Hablando';ojos.innerHTML='^ ^';
+function hablar(t){estado.innerHTML='Hablando';
  var u=new SpeechSynthesisUtterance(t);u.lang='es-AR';
- u.onend=function(){estado.innerHTML='Tocame para hablar';ojos.innerHTML='● ●';};
+ u.pitch=1.15;u.rate=1.02;
+ var voces=speechSynthesis.getVoices();
+ for(var i=0;i<voces.length;i++){
+   if(voces[i].lang.indexOf('es')==0){u.voice=voces[i];break;}
+ }
+ var boca=setInterval(function(){
+   ojos.innerHTML=(ojos.innerHTML=='^ ^')?'^ o':'^ ^';
+ },220);
+ u.onend=function(){clearInterval(boca);
+   estado.innerHTML='Tocame para hablar';ojos.innerHTML='● ●';};
  speechSynthesis.speak(u);}
 function preguntar(pregunta){
  estado.innerHTML='Pensando...';ojos.innerHTML='● ○';
