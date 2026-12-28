@@ -5,35 +5,60 @@
 <style>
 body{margin:0;background:#1a1420;color:#fff;font-family:sans-serif;text-align:center}
 #version{color:#555;font-size:14px;padding-top:10px}
-#escena{width:300px;margin:3vh auto 0;position:relative;background:#fff8ee;
- border-radius:36px;padding:14px 0 4px;box-shadow:0 16px 34px rgba(0,0,0,.45);
+#escena{width:300px;margin:1vh auto 0;
  -webkit-animation:saltar 2.6s ease-in-out infinite;animation:saltar 2.6s ease-in-out infinite}
 @-webkit-keyframes saltar{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-8px)}}
 @keyframes saltar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-#chopper{width:250px;display:block;margin:0 auto}
-.ojo{position:absolute;top:47.5%;width:30px;height:38px;background:#fff;
- border:2px solid #d9b48c;border-radius:50%;overflow:hidden;margin-left:-15px}
-#ojoIzq{left:44.5%}#ojoDer{left:60.5%}
-.pupila{position:absolute;top:10px;left:8px;width:14px;height:18px;background:#2b1a12;border-radius:50%;
- transition:left .3s,top .3s}
-.brillo{position:absolute;top:12px;left:11px;width:5px;height:5px;background:#fff;border-radius:50%}
-.parpado{position:absolute;top:0;left:0;right:0;height:0;background:#f3c48f;transition:height .12s}
-#boca{position:absolute;left:53%;top:52.5%;width:30px;height:8px;margin-left:-15px;
- background:#e8b478;border-radius:50%;transition:height .08s}
-#boca.abierta{height:30px;background:#8a3b2e;border-radius:6px 6px 30px 30px;
- box-shadow:inset 0 -10px 0 #e88a8a}
-#estado{font-size:22px;color:#9f9;margin:22px 10px 10px}
+.pupila{transition:-webkit-transform .3s;transition:transform .3s}
+#estado{font-size:22px;color:#9f9;margin:14px 10px 10px}
 #texto{font-size:20px;padding:0 24px;line-height:1.4;word-wrap:break-word;min-height:56px}
 button{font-size:24px;padding:18px 34px;border-radius:40px;border:0;margin:6px;background:#3a3;color:#fff}
 button.apagado{background:#a33}
 .chico{font-size:14px;padding:8px 14px;background:#333;color:#ccc}
 </style></head><body>
-<div id="version">v15</div>
+<div id="version">v18</div>
 <div id="escena">
- <img id="chopper" src="chopper.jpg" alt="Pudin">
- <div class="ojo" id="ojoIzq"><div class="pupila"></div><div class="brillo"></div><div class="parpado"></div></div>
- <div class="ojo" id="ojoDer"><div class="pupila"></div><div class="brillo"></div><div class="parpado"></div></div>
- <div id="boca"></div>
+<svg viewBox="0 0 320 390" width="300">
+ <ellipse cx="52" cy="150" rx="34" ry="58" fill="#c99a5b" transform="rotate(18 52 150)"/>
+ <ellipse cx="268" cy="150" rx="34" ry="58" fill="#c99a5b" transform="rotate(-18 268 150)"/>
+ <path d="M70 190 Q70 70 160 66 Q250 70 250 190 L70 190 Z" fill="#bfe3ea"/>
+ <circle cx="105" cy="105" r="8" fill="#fff"/><circle cx="140" cy="88" r="8" fill="#fff"/>
+ <circle cx="180" cy="88" r="8" fill="#fff"/><circle cx="215" cy="105" r="8" fill="#fff"/>
+ <circle cx="88" cy="140" r="7" fill="#fff"/><circle cx="232" cy="140" r="7" fill="#fff"/>
+ <path d="M105 185 Q105 105 160 102 Q215 105 215 185 Z" fill="#fff"/>
+ <path d="M118 185 Q118 118 160 115 Q202 118 202 185 Z" fill="#f6a8c1"/>
+ <path d="M138 132 L182 168 M182 132 L138 168" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+ <ellipse cx="160" cy="192" rx="96" ry="30" fill="#f6a8c1"/>
+ <path d="M84 205 L92 258 L106 214 Z" fill="#bfe3ea"/>
+ <path d="M236 205 L228 258 L214 214 Z" fill="#bfe3ea"/>
+ <ellipse cx="76" cy="232" rx="22" ry="13" fill="#f3d3a4" transform="rotate(28 76 232)"/>
+ <ellipse cx="244" cy="232" rx="22" ry="13" fill="#f3d3a4" transform="rotate(-28 244 232)"/>
+ <ellipse cx="160" cy="232" rx="72" ry="52" fill="#fbe3bb"/>
+ <ellipse cx="102" cy="252" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
+ <ellipse cx="218" cy="252" rx="15" ry="9" fill="#ffb3a0" opacity=".8"/>
+ <g>
+  <ellipse cx="126" cy="236" rx="17" ry="20" fill="#fff"/>
+  <g class="pupila"><circle cx="126" cy="238" r="10" fill="#8a4b2a"/><circle cx="122" cy="233" r="3.5" fill="#fff"/></g>
+  <rect class="parpado" x="108" y="214" width="36" height="0" fill="#fbe3bb"/>
+ </g>
+ <g>
+  <ellipse cx="194" cy="236" rx="17" ry="20" fill="#fff"/>
+  <g class="pupila"><circle cx="194" cy="238" r="10" fill="#8a4b2a"/><circle cx="190" cy="233" r="3.5" fill="#fff"/></g>
+  <rect class="parpado" x="176" y="214" width="36" height="0" fill="#fbe3bb"/>
+ </g>
+ <path d="M153 252 Q160 246 167 252 Q160 259 153 252" fill="#5b8a8a"/>
+ <ellipse id="boca" cx="160" cy="268" rx="10" ry="3" fill="#8a3b2e"/>
+ <path d="M122 292 L198 292 L206 338 L114 338 Z" fill="#fff"/>
+ <path d="M138 292 L146 292 L144 338 L132 338 Z" fill="#f7d154"/>
+ <path d="M174 292 L182 292 L188 338 L176 338 Z" fill="#f7d154"/>
+ <path d="M122 292 L134 292 L130 338 L116 338 Z" fill="#7fc4c4"/>
+ <path d="M186 292 L198 292 L204 338 L190 338 Z" fill="#7fc4c4"/>
+ <path d="M114 338 L206 338 L202 366 L166 366 L160 350 L154 366 L118 366 Z" fill="#f2a541"/>
+ <ellipse cx="108" cy="322" rx="13" ry="24" fill="#f3d3a4" transform="rotate(14 108 322)"/>
+ <ellipse cx="212" cy="322" rx="13" ry="24" fill="#f3d3a4" transform="rotate(-14 212 322)"/>
+ <ellipse cx="138" cy="376" rx="17" ry="9" fill="#c99a5b"/>
+ <ellipse cx="182" cy="376" rx="17" ry="9" fill="#c99a5b"/>
+</svg>
 </div>
 <div id="estado">Estoy apagado</div>
 <div id="texto"></div>
@@ -61,13 +86,15 @@ function cambiarVoz(){
  hablar('Hola, soy Pudin. Asi sueno ahora, te gusta?');}
 setInterval(function(){
  var p=document.getElementsByClassName('parpado');
- for(var i=0;i<p.length;i++)p[i].style.height='38px';
- setTimeout(function(){for(var i=0;i<p.length;i++)p[i].style.height='0';},150);},3800);
+ for(var i=0;i<p.length;i++)p[i].setAttribute('height','44');
+ setTimeout(function(){for(var i=0;i<p.length;i++)p[i].setAttribute('height','0');},150);},3800);
 setInterval(function(){
- var x=3+Math.floor(Math.random()*11),y=5+Math.floor(Math.random()*11);
+ var x=-5+Math.floor(Math.random()*11),y=-4+Math.floor(Math.random()*9);
  var pup=document.getElementsByClassName('pupila');
- for(var i=0;i<pup.length;i++){pup[i].style.left=x+'px';pup[i].style.top=y+'px';}},2600);
-function fin(){ocupado=false;boca.className='';
+ for(var i=0;i<pup.length;i++){
+   pup[i].style.webkitTransform='translate('+x+'px,'+y+'px)';
+   pup[i].style.transform='translate('+x+'px,'+y+'px)';}},2600);
+function fin(){ocupado=false;boca.setAttribute('ry','3');
  if(activo){estado.innerHTML='Escuchando...';escuchar();}
  else estado.innerHTML='Estoy apagado';}
 function hablarLocal(t){
@@ -101,7 +128,8 @@ function hablar(t){
      var parte=r.candidates[0].content.parts[0].inlineData;
      var a=new Audio(hacerWav(parte.data));
      estado.innerHTML='Hablando con '+VOZ;
-     var mover=setInterval(function(){boca.className=(boca.className=='abierta')?'':'abierta';},200);
+     var abierta=false;
+     var mover=setInterval(function(){abierta=!abierta;boca.setAttribute('ry',abierta?'11':'3');},200);
      a.onended=function(){clearInterval(mover);fin();};
      a.onerror=function(){clearInterval(mover);hablarLocal(t);};
      var promesa=a.play();
@@ -113,26 +141,36 @@ function hablar(t){
   generationConfig:{responseModalities:['AUDIO'],
    speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOZ}}}}};
  xhr.send(JSON.stringify(datos));}
-function preguntar(pregunta){
- ocupado=true;estado.innerHTML='Pensando...';
- historia.push({role:'user',parts:[{text:pregunta}]});
+function necesitaBusqueda(t){
+ t=t.toLowerCase();
+ var claves=['clima','tiempo','lluvia','temperatura','noticia','hoy','manana','mañana','ayer',
+  'dolar','dólar','precio','partido','resultado','quien gano','quién ganó','busca','buscá','internet','actual'];
+ for(var i=0;i<claves.length;i++)if(t.indexOf(claves[i])>=0)return true;
+ return false;}
+function preguntar(pregunta){preguntarCon(pregunta,necesitaBusqueda(pregunta),true);}
+function preguntarCon(pregunta,buscar,puedeReintentar){
+ ocupado=true;estado.innerHTML=buscar?'Buscando...':'Pensando...';
+ if(puedeReintentar)historia.push({role:'user',parts:[{text:pregunta}]});
  var xhr=new XMLHttpRequest();
  xhr.open('POST','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',true);
  xhr.setRequestHeader('Content-Type','application/json');
  xhr.setRequestHeader('x-goog-api-key',clave);
  xhr.onreadystatechange=function(){if(xhr.readyState==4){
+   if(xhr.status==429&&buscar&&puedeReintentar){preguntarCon(pregunta,false,false);return;}
    try{var r=JSON.parse(xhr.responseText);
    var resp='',partes=r.candidates[0].content.parts;
    for(var i=0;i<partes.length;i++)if(partes[i].text)resp+=partes[i].text;
    historia.push({role:'model',parts:[{text:resp}]});guardar();
    texto.innerHTML=resp;hablar(resp);}
-   catch(e){texto.innerHTML='Error: '+xhr.responseText;fin();}
+   catch(e){
+     if(xhr.status==429){texto.innerHTML='Me quede sin cuota gratis por un rato. Probame de nuevo en unos minutos.';hablarLocal(texto.innerHTML);}
+     else{texto.innerHTML='Error '+xhr.status+': '+xhr.responseText.substring(0,200);fin();}}
  }};
  var hoy=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  var datos={
-  systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio simpatico, tierno y un poco gracioso, con cara de Chopper. Hablas en espanol rioplatense, en maximo 3 frases cortas, sin markdown ni emojis. Recordas la conversacion anterior. Hoy es '+hoy+'. El usuario vive en Martinez, Buenos Aires, Argentina. Cuando te pregunten algo actual o que no sepas, busca en Internet antes de responder. Nunca leas enlaces en voz alta.'}]},
-  contents:historia,
-  tools:[{google_search:{}}]};
+  systemInstruction:{parts:[{text:'Sos Pudin, un asistente de escritorio simpatico, tierno y un poco gracioso, con cara de Chopper. Hablas en espanol rioplatense, en maximo 3 frases cortas, sin markdown ni emojis. Recordas la conversacion anterior. Hoy es '+hoy+'. El usuario vive en Martinez, Buenos Aires, Argentina. Nunca leas enlaces en voz alta.'}]},
+  contents:historia};
+ if(buscar)datos.tools=[{google_search:{}}];
  xhr.send(JSON.stringify(datos));}
 function escuchar(){
  if(!activo||ocupado)return;
